@@ -1,27 +1,50 @@
+# Общие настройки GNOME через dconf (то, что обычно крутят в «Параметрах»).
+#
+# Слои:
+#   org/gnome/desktop/interface        — внешний вид и формат времени;
+#   org/gnome/desktop/wm/preferences   — оконный менеджер (кнопки заголовка);
+#   org/gnome/mutter                   — поведение композитора;
+#   org/gnome/desktop/peripherals      — устройства (тачпад);
+#   org/gnome/settings-daemon/plugins  — системные демоны (питание).
+#
+# Важная деталь: настроенное здесь перекрывается расширениями Shell.
+# just-perfection (modules/home/desktop/gnome/extensions/) управляет
+# элементами интерфейса на уровне Shell и часть настроек «Параметров»
+# фактически игнорирует — при «не применяющихся» значениях смотреть туда.
 { ... }:
 
 {
   dconf.settings = {
+    # Внешний вид и часы.
     "org/gnome/desktop/interface" = {
-      color-scheme = "prefer-dark";
+      color-scheme = "prefer-dark"; # тёмная тема (к ней же — тёмные обои в wallpaper.nix)
       clock-format = "24h";
-      enable-hot-corners = false;
+      enable-hot-corners = false; # левый верхний угол не дёргает Обзор
     };
 
+    # Кнопки в заголовке окна: слева «меню приложения», справа — все три.
+    # Дефолт GNOME прячет minimize/maximize — возвращаем привычные кнопки.
     "org/gnome/desktop/wm/preferences" = {
       button-layout = "appmenu:minimize,maximize,close";
     };
 
+    # Поведение композитора.
     "org/gnome/mutter" = {
-      edge-tiling = true;
-      dynamic-workspaces = true;
+      edge-tiling = true; # прилипание окон к краям/углам при перетаскивании
+      dynamic-workspaces = true; # рабочие столы создаются/удаляются сами
     };
 
+    # Тачпад: тап вместо клика, «натуральный» скролл (как на телефоне).
     "org/gnome/desktop/peripherals/touchpad" = {
       tap-to-click = true;
       natural-scroll = true;
     };
 
+    # Питание: при неактивности 15 минут — suspend и от батареи, и от сети
+    # (это дефолт GNOME, значения зафиксированы явно).
+    # Не путать с управлением профилями питания: им заведует
+    # power-profiles-daemon (modules/nixos/power-management.nix), а эти
+    # ключи — только про то, что делать с машиной при простое.
     "org/gnome/settings-daemon/plugins/power" = {
       sleep-inactive-battery-type = "suspend";
       sleep-inactive-ac-type = "suspend";
