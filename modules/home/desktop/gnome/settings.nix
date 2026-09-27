@@ -1,6 +1,7 @@
 # Общие настройки GNOME через dconf (то, что обычно крутят в «Параметрах»).
 #
 # Слои:
+#   org/gnome/shell                    — Обзор: закреплённые и сетка приложений;
 #   org/gnome/desktop/interface        — внешний вид и формат времени;
 #   org/gnome/desktop/wm/preferences   — оконный менеджер (кнопки заголовка);
 #   org/gnome/mutter                   — поведение композитора;
@@ -15,10 +16,78 @@
 # Применение: dconf-значения попадают в систему после rebuild-switch;
 # большая часть читается приложениями на лету, но элементы Shell/сессии
 # могут требовать перелогина.
-{ ... }:
+{
+  lib,
+  ...
+}:
 
+let
+  # Элемент раскладки сетки приложений: пара «имя → <{position: <i>}>».
+  # name — .desktop-файл либо UUID папки приложений, созданной в UI.
+  folder =
+    name: position:
+    lib.hm.gvariant.mkDictionaryEntry [
+      (lib.hm.gvariant.mkString name)
+      (lib.hm.gvariant.mkVariant (
+        lib.hm.gvariant.mkDictionaryEntry [
+          (lib.hm.gvariant.mkString "position")
+          (lib.hm.gvariant.mkVariant (lib.hm.gvariant.mkInt32 position))
+        ]
+      ))
+    ];
+
+  # Тип одной пары — {sv}; строка сетки — массив таких пар.
+  pairType = lib.hm.gvariant.type.dictionaryEntryOf [
+    lib.hm.gvariant.type.string
+    lib.hm.gvariant.type.variant
+  ];
+in
 {
   dconf.settings = {
+    # Обзор (Super): приложения.
+    "org/gnome/shell" = {
+      # Закреплённые на dash — ровно в том порядке, как в панели.
+      # Редактировать проще из UI (правый клик по иконке → «Закрепить»),
+      # dconf перезапишет это значение и будет правым; здесь — снимок
+      # желаемого состояния. .desktop-имена можно подсмотреть через
+      # `ls /run/current-system/sw/share/applications/`.
+      favorite-apps = [
+        "com.mitchellh.ghostty.desktop"
+        "dev.zed.Zed.desktop"
+        "zen.desktop"
+        "google-chrome.desktop"
+        "AmneziaVPN.desktop"
+        "org.gnome.Nautilus.desktop"
+      ];
+
+      # Раскладка сетки приложений (позиции ярлыков и папок).
+      #
+      # Тип ключа — aa{sv}: массив «строк» сетки, каждая строка — массив пар
+      # (имя → <{'position': <i>}>). Имена — либо .desktop-файл, либо
+      # сгенерированный UUID папки приложений (папки создаются в UI; их
+      # содержимое GNOME хранит в том же ключе). Незаданные приложения
+      # GNOME раскладывает сам после перечисленных.
+      #
+      # Значение собрано через lib.hm.gvariant (mkDictionaryEntry/mkVariant),
+      # потому что dconf требует строгой типизации GVariant. Текущий снимок
+      # перенесён из живого dconf: если раскладка меняется в UI, обновить
+      # и здесь (`dconf read /org/gnome/shell/app-picker-layout`).
+      app-picker-layout = [
+        (lib.hm.gvariant.mkArray pairType [
+          (folder "System" 0)
+          (folder "Utilities" 1)
+          (folder "c2970445-7a5b-4972-b1b4-5b0766a90ccd" 2)
+          (folder "bcc52181-191e-4c30-a6a6-28980f4dcded" 3)
+          (folder "org.gnome.Settings.desktop" 4)
+          (folder "org.gnome.Calculator.desktop" 5)
+          (folder "org.gnome.Calendar.desktop" 6)
+          (folder "org.gnome.clocks.desktop" 7)
+          (folder "org.gnome.TextEditor.desktop" 8)
+          (folder "nixos-manual.desktop" 9)
+        ])
+      ];
+    };
+
     # Внешний вид и часы.
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark"; # тёмная тема (к ней же — тёмные обои в wallpaper.nix)
