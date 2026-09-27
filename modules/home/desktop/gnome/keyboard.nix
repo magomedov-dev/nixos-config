@@ -1,4 +1,27 @@
-# Keyboard layout us/ru toggled with Alt+Shift.
+# Клавиатура: раскладка us/ru и её переключение (Wayland-сессия GNOME).
+#
+# Это единственное место, где раскладка реально действует: Wayland читает
+# input-sources из dconf, а не из services.xserver.xkb (тот в NixOS-модуле
+# locale.nix пишет только /etc/X11/xorg.conf.d/00-keyboard.conf и нужен
+# X11-программам, которых без X-сервера нет — блок оставлен как декларация).
+#
+# Как читать:
+#   sources          — список раскладок (первая = основная, us);
+#   xkb-options      — аппаратное переключение на уровне XKB
+#                      (grp:alt_shift_toggle — Alt+Shift);
+#   switch-input-source — переключение на уровне GNOME Shell
+#                      (<Alt>Shift_L — «правый» Alt+Shift, как в Windows).
+# Два механизма переключения продублированы намеренно: xkb-вариант быстрее,
+# но GNOME-вариант показывает индикатор раскладки и работает в оверлеях
+# (Обзор, экран блокировки). <Alt>Shift_L vs <Shift>Alt_L — прямое и
+# обратное переключение одной и той же комбинацией, как привыкли в Windows.
+#
+# close = <Super>q — привычное закрытие окна вместо дефолтного <Alt>F4;
+# лежит здесь, а не в keybindings.nix, потому что это вм-биндинг того же
+# файла org/gnome/desktop/wm/keybindings.
+#
+# Замечание: mru-sources в dconf (порядок недавних раскладок) GNOME
+# переписывает сам, его декларировать не нужно.
 { lib, ... }:
 
 {
