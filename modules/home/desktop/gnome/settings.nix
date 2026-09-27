@@ -19,6 +19,8 @@
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark"; # тёмная тема (к ней же — тёмные обои в wallpaper.nix)
       clock-format = "24h";
+      clock-show-weekday = true; # день недели в часах
+      show-battery-percentage = true; # % заряда у значка батареи (ноутбук)
       enable-hot-corners = false; # левый верхний угол не дёргает Обзор
     };
 
