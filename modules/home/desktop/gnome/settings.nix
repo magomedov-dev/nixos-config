@@ -5,12 +5,16 @@
 #   org/gnome/desktop/wm/preferences   — оконный менеджер (кнопки заголовка);
 #   org/gnome/mutter                   — поведение композитора;
 #   org/gnome/desktop/peripherals      — устройства (тачпад);
-#   org/gnome/settings-daemon/plugins  — системные демоны (питание).
+#   org/gnome/settings-daemon/plugins  — системные демоны (питание, цвет).
 #
 # Важная деталь: настроенное здесь перекрывается расширениями Shell.
 # just-perfection (modules/home/desktop/gnome/extensions/) управляет
 # элементами интерфейса на уровне Shell и часть настроек «Параметров»
 # фактически игнорирует — при «не применяющихся» значениях смотреть туда.
+#
+# Применение: dconf-значения попадают в систему после rebuild-switch;
+# большая часть читается приложениями на лету, но элементы Shell/сессии
+# могут требовать перелогина.
 { ... }:
 
 {
@@ -50,6 +54,17 @@
     "org/gnome/settings-daemon/plugins/power" = {
       sleep-inactive-battery-type = "suspend";
       sleep-inactive-ac-type = "suspend";
+    };
+
+    # Ночной свет: всегда, без графика. Ключевая пара:
+    #   enabled = true + automatic = false → фильтр активен круглосуточно;
+    #   from/to (график) при этом игнорируются, их можно не задавать.
+    # automatic = true означало бы «по закату/рассвету» — не то, что нужно.
+    # Температура 2700K — дефолт GNOME (тёплый, но ещё читаемый).
+    "org/gnome/settings-daemon/plugins/color" = {
+      night-light-enabled = true;
+      night-light-schedule-automatic = false;
+      night-light-temperature = 2700;
     };
   };
 }
