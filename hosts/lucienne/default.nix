@@ -25,7 +25,6 @@
       "wheel"
       "networkmanager"
       "docker" # containers without sudo
-      "libvirtd" # manage VMs without sudo
     ];
   };
 

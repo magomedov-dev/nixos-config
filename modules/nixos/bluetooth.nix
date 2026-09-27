@@ -1,4 +1,7 @@
-# Bluetooth (RTL8822CE combo chip in the 15s-eq2135ur).
+# Bluetooth (комбо-чип RTL8822CE в 15s-eq2135ur).
+#
+# Стек BT + интеграция с GNOME (gnome-bluetooth приходит из core-shell,
+# blueman не используется).
 { ... }:
 
 {

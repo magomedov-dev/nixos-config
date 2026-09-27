@@ -44,4 +44,28 @@
   "browser.contentblocking.category" = "strict";
   "geo.enabled" = false;
   "intl.locale.requested" = "ru,en-US";
+
+  # Раскладка браузера: «Несколько панелей» = сайдбар + верхняя панель.
+  #
+  # В UI это «Внешний вид → Боковая панель и раскладка вкладок → Макет
+  # браузера», три варианта. zen-settings.js переключает их ровно этими двумя
+  # префами (applySidebarLayout), поэтому здесь повторяем ту же комбинацию:
+  #   Only Sidebar      → use-single-toolbar=true,  sidebar-expanded=true
+  #   Sidebar and Top   → use-single-toolbar=false, sidebar-expanded=true
+  #   Collapsed Sidebar → use-single-toolbar=false, sidebar-expanded=false
+  # Дефолт Zen здесь другой (use-single-toolbar=true), так что это осознанное
+  # переключение на «Несколько панелей»; фиксируем в конфиге, чтобы выбор не
+  # зависел от изменений в самом браузере.
+  "zen.view.use-single-toolbar" = false;
+  "zen.view.sidebar-expanded" = true;
+
+  # Компактный режим: прячется только боковая панель (сайдбар с вкладками),
+  # верхняя панель остаётся на месте.
+  #   hide-tabbar  — сайдбар, он же вертикальные вкладки (tab bar);
+  #   hide-toolbar — верхняя панель (в настройках это чекбокс
+  #                  «Hide the top toolbar as well in compact mode»).
+  # Дефолты Zen уже такие; фиксируем явно, чтобы никакой клик в настройках
+  # не превратил компактный режим в «спрятать всё».
+  "zen.view.compact.hide-tabbar" = true;
+  "zen.view.compact.hide-toolbar" = false;
 }

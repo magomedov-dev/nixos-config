@@ -1,10 +1,13 @@
 # Docker.
+#
+# liveRestore=true — контейнеры продолжают работать при перезапуске
+# демона (в т.ч. при nixos-rebuild switch, который рестартует docker).
+# autoPrune — ежедневная чистка висячих образов/контейнеров/томов.
 { ... }:
 
 {
   virtualisation.docker = {
     enable = true;
-    # liveRestore keeps containers running across daemon restarts
     liveRestore = true;
     autoPrune = {
       enable = true;

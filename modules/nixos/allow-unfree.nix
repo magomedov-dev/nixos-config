@@ -1,4 +1,8 @@
-# Permit unfree packages (e.g. the proprietary google-chrome).
+# Разрешить пакеты с несвободными лицензиями (nixpkgs.license.free = false).
+#
+# Нужен для проприетарных пакетов в конфиге; конкретные примеры зависят
+# от набора: сейчас это как минимум google-chrome (modules/home/browsers/)
+# и фирмварь/драйверы с ограничениями (cuda и т.п., если появятся).
 { ... }:
 
 {

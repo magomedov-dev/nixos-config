@@ -14,9 +14,7 @@ in
       "nix"
       "toml"
       "yaml"
-      "rust"
       "python"
-      "c"
     ];
 
     userSettings = {

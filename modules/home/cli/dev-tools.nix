@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 
 {
   home.packages = with pkgs; [
@@ -10,16 +10,6 @@
     nixfmt
 
     devenv
-
-    rustup
-    (lib.hiPrio rust-analyzer)
-
-    clang-tools
-
-    # claude-code
-    opencode
-
-    bitwarden-cli
 
     cloc
   ];

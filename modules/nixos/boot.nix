@@ -1,25 +1,28 @@
 # Boot configuration.
-{ config, lib, pkgs, ... }:
+{ ... }:
 
 {
+  # systemd-boot с лимитом в 10 поколений — EFI-раздел маленький, а каждое
+  # поколение лежит там целиком.
   boot.loader.systemd-boot = {
     enable = true;
-    configurationLimit = 10; # keep the EFI partition tidy on a 256GB SSD
+    configurationLimit = 10;
   };
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # systemd in initrd: faster, cleaner boot
+  # systemd в initrd: быстрее и чище, чем скриптовый initrd.
   boot.initrd.systemd.enable = true;
 
-  # AMD Ryzen 5 5500U: enable amd_pstate active mode (EPP).
-  # Falls back gracefully to acpi-cpufreq if CPPC is unavailable.
+  # AMD Ryzen 5 5500U: активный режим amd_pstate (EPP) — управление
+  # частотами через power-profiles-daemon. Если CPPC недоступен,
+  # ядро само откатится на acpi-cpufreq.
   boot.kernelParams = [
     "amd_pstate=active"
     "quiet"
     "udev.log_level=3"
   ];
 
-  # Silent boot with Plymouth splash
+  # Тихая загрузка: Plymouth + ограничение сообщений ядра на консоли.
   boot.plymouth.enable = true;
   boot.consoleLogLevel = 3;
 }

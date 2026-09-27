@@ -15,7 +15,7 @@
 
 let
   prefs = import ./prefs.nix;
-  extensions = import ./extensions.nix { inherit lib; };
+  extensions = import ./extensions.nix { };
   policies = import ./policies.nix;
 in
 {
@@ -23,6 +23,11 @@ in
     (pkgs.wrapFirefox
       inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.zen-browser-unwrapped
       {
+        # lockPref — не «значение по умолчанию», а жёсткая фиксация: профиль
+        # читает их при каждом старте, изменить их в about:config или в
+        # настройках Zen нельзя, только правкой prefs.nix + пересборкой.
+        # Для настроек, которые должны оставаться лишь дефолтом, нужен
+        # defaultPref() — см. описание в knowledge.md.
         extraPrefs = lib.concatLines (
           lib.mapAttrsToList (
             name: value: "lockPref(${lib.strings.toJSON name}, ${lib.strings.toJSON value});"

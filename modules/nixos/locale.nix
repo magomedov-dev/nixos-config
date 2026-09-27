@@ -1,6 +1,17 @@
-# Timezone, locale, console.
+# Время, локаль, раскладка, консоль.
 #
-# Exact copy of upstream modules/nixos/locale.nix.
+# Основная локаль en_US.UTF-8 (язык системы), но региональные категории
+# (деньги, дата, бумага, телефон и т.д.) — ru_RU.
+#
+# Раскладка задаётся в двух местах, и это не дублирование:
+#   - services.xserver.xkb — XKB-настройки уровня X11 (nixpkgs пишет их в
+#     /etc/X11/xorg.conf.d/00-keyboard.conf). X-сервер у нас выключен
+#     (desktop/gnome.nix), Wayland читает раскладку не отсюда, поэтому блок
+#     оставлен как декларация намерения и подстраховка на случай X11;
+#   - dconf org/gnome/desktop/input-sources — вот это и есть живая раскладка
+#     Wayland-сессии, лежит в modules/home/desktop/gnome/keyboard.nix.
+# Менять раскладку нужно в home-модуле; здесь — только чтоб система в целом
+# знала про us/ru.
 { ... }:
 
 {
@@ -19,12 +30,12 @@
     LC_TIME = "ru_RU.UTF-8";
   };
 
-  # us/ru layout with Alt+Shift toggle (GNOME-side config is in
-  # modules/home/desktop/gnome/keyboard.nix).
   services.xserver.xkb = {
     layout = "us,ru";
     options = "grp:alt_shift_toggle";
   };
 
+  # Консоль (TTY) остаётся us: useXkbConfig не включён, так что xkb-раскладку
+  # в консоль не тянем — она нужна только в графической сессии.
   console.keyMap = "us";
 }

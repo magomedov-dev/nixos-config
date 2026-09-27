@@ -1,7 +1,8 @@
-# Shared NixOS modules applied to every host.
+# Общие NixOS-модули, применяемые на всех хостах.
 #
-# A module = one concern (boot, power, audio, ...). Add a new file here and
-# register it in the imports list below.
+# Один модуль отвечает за одну вещь (boot, питание, аудио, ...).
+# Новый файл кладём рядом и регистрируем в imports ниже — порядок не важен,
+# важна только сама регистрация.
 { ... }:
 
 {
@@ -23,6 +24,5 @@
     ./programs/vpn.nix
     ./security.nix
     ./virtualisation/docker.nix
-    ./virtualisation/libvirt.nix
   ];
 }

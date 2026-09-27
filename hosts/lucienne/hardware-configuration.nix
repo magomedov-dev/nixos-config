@@ -16,7 +16,8 @@
     "sd_mod"
   ];
   boot.initrd.kernelModules = [ ];
-  # AMD virtualization extensions for QEMU/KVM (see virtualisation/libvirt.nix).
+  # AMD virtualization extensions (unused by the system config — kept as
+  # generated; harmless if no VM tooling is installed).
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
 

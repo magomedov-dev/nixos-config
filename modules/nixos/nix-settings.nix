@@ -1,4 +1,8 @@
-# Nix daemon settings.
+# Настройки демона Nix.
+#
+# cores=0 и max-jobs="auto" — использовать все 12 потоков 5500U.
+# auto-optimise-store + optimise.automatic — жёсткие ссылки вместо
+# дублей в store. Weekly GC старше 14 дней держит 256GB SSD от переполнения.
 { ... }:
 
 {
@@ -9,12 +13,10 @@
         "flakes"
       ];
       auto-optimise-store = true;
-      # 6 cores / 12 threads on the 5500U
       cores = 0;
       max-jobs = "auto";
     };
 
-    # Weekly GC + store optimisation keeps the 256GB SSD from filling up.
     gc = {
       automatic = true;
       dates = "weekly";

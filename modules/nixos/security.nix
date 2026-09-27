@@ -1,3 +1,10 @@
+# Политики безопасности: polkit/sudo и хранилища секретов (GNOME Keyring + GPG).
+#
+# Разделение обязанностей между двумя агентами SSH/GPG описано ниже, у
+# programs.gnupg.agent — это главная ловушка модуля.
+#
+# Полный список решений и как переключиться на gpg-agent для SSH —
+# в разделе Gotchas файла knowledge.md.
 { pkgs, ... }:
 
 {
@@ -17,6 +24,9 @@
     }
   ];
 
+  # Авторазблокировка gnome-keyring при входе через GDM (пароль входа
+  # передаётся в keyring через PAM). Без этого связка ключей разблокируется
+  # только вручную через seahorse при каждом входе.
   security.pam.services.gdm.enableGnomeKeyring = true;
   security.pam.services.gdm-password.enableGnomeKeyring = true;
 
