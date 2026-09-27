@@ -1,10 +1,26 @@
-# Google Chrome: the only browser here with a decent built-in page
-# translator — zen-browser stays the daily driver, this is for reading
-# foreign-language pages.
+# Google Chrome — резервный браузер: единственный здесь со встроенным
+# переводчиком страниц (Google Translate). Zen остаётся основным; chrome
+# открывается для чтения иностранных страниц и сайтов, привязанных к
+# проприетарным API Google.
 #
-# Note: the home-manager chromium module cannot declaratively install
-# extensions for proprietary Chrome on Linux, so extensions are managed
-# from the browser UI (they still live in the chrome profile).
+# Почему только enable = true:
+#   - home-manager умеет декларативно ставить расширения (programs.
+#     google-chrome.extensions) через External Extensions JSON, НО механизм
+#     не работает для проприетарного Chrome на Linux — только Chromium и
+#     только macOS (см. supportsUserExtensions в modules/programs/chromium.nix);
+#     поэтому расширения ставятся руками из UI и живут в профиле
+#     ~/.config/google-chrome (сейчас это только встроенные Docs Offline и
+#     Wallet, которые Chrome ставит сам);
+#   - политики уровня системы (/etc/opt/chrome/policies/managed) сознательно
+#     не используются — критичные настройки (пароли, телеметрия, поиск)
+#     зашлокованы в zen-browser, а chrome не является доверенной средой.
+#
+# Перевод страниц: правый клик → «Перевести на русский» или
+# chrome://settings/languages — отдельного расширения не нужно.
+# Wayland работает из коробки через XWayland; при желании нативного режима —
+# commandLineArgs = [ "--ozone-platform-hint=auto" ].
+{ ... }:
+
 {
   programs.google-chrome.enable = true;
 }
