@@ -17,10 +17,13 @@
 #
 # Перевод страниц: правый клик → «Перевести на русский» или
 # chrome://settings/languages — отдельного расширения не нужно.
-# Wayland работает из коробки через XWayland; при желании нативного режима —
-# commandLineArgs = [ "--ozone-platform-hint=auto" ].
-{ ... }:
-
+# Wayland работает из коробки через XWayland; --ozone-platform-hint=auto
+# включает нативный Wayland-режим (когда доступен): правильное масштабирование
+# на фракционных DPI и плавные жесты тачпада. При проблемах с одним сайтом/
+# драйвером аргумент убирается — XWayland остаётся фолбэком.
 {
-  programs.google-chrome.enable = true;
+  programs.google-chrome = {
+    enable = true;
+    commandLineArgs = [ "--ozone-platform-hint=auto" ];
+  };
 }

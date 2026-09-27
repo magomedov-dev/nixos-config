@@ -43,5 +43,38 @@
     switch-input-source = [ "<Alt>Shift_L" ];
     switch-input-source-backward = [ "<Shift>Alt_L" ];
     close = [ "<Super>q" ];
+
+    # Alt+Tab / переключение окон: в live dconf эти ключи оказались
+    # затёрты пустыми массивами (наследие ручных экспериментов до flake),
+    # из-за чего Alt+Tab/Super+Tab не переключали окна. Здесь возвращаем
+    # дефолты GNOME явно — заодно защищаем их от повторной потери.
+    switch-applications = [
+      "<Super>Tab"
+      "<Alt>Tab"
+    ];
+    switch-applications-backward = [
+      "<Shift><Super>Tab"
+      "<Shift><Alt>Tab"
+    ];
+    switch-windows = [ "<Alt>Escape" ];
+    switch-windows-backward = [ "<Shift><Alt>Escape" ];
+    switch-group = [
+      "<Super>Above_Tab"
+      "<Alt>Above_Tab"
+    ];
+    switch-group-backward = [
+      "<Shift><Super>Above_Tab"
+      "<Shift><Alt>Above_Tab"
+    ];
+
+    # Перемещение окон между рабочими столами (дефолты GNOME).
+    move-to-workspace-left = [
+      "<Super><Shift>Page_Up"
+      "<Super><Shift><Alt>Left"
+    ];
+    move-to-workspace-right = [
+      "<Super><Shift>Page_Down"
+      "<Super><Shift><Alt>Right"
+    ];
   };
 }
