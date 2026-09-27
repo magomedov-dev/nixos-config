@@ -23,11 +23,11 @@
     nixpkgs.useGlobalPackages = true;
 
     # Wayland-буфер для копирования из nvim (zellij-модуль использует тот
-    # же wl-copy); lua-language-server — для правок lua-конфигов (например,
-    # этого nvim'а, через lspconfig в extraConfigLua).
+    # же wl-copy). Серверы ruff/ty/lua-language-server/nixd nixvim добавляет
+    # в PATH сам — у каждого servers.* есть свой package из nixpkgs, поэтому
+    # дублировать их здесь не нужно.
     extraPackages = with pkgs; [
       wl-clipboard
-      lua-language-server
     ];
 
     globals = {
@@ -67,12 +67,23 @@
 
       treesitter.enable = true;
 
-      # LSP-серверы берутся из PATH: nixd приходит из cli/dev-tools.nix,
-      # lua-language-server добавлен в extraPackages выше.
+      # LSP через современный API vim.lsp.config/enable (nixvim сам
+      # генерирует эти вызовы из servers.*). Старый путь
+      # require('lspconfig').xxx.setup{} в extraConfigLua не использовать:
+      # nvim-lspconfig объявил «framework» require('lspconfig') устаревшим
+      # (удаление в v3.0.0), при старте nvim он пишет предупреждение.
+      #   nixd  — Nix (пакет придёт из servers.nixd.package nixpkgs);
+      #   ruff  — линтер/форматер Python (uv/ruff из cli/dev-tools.nix тот
+      #           же пакет, сервер работает поверх проекта с pyproject.toml);
+      #   ty    — тип-чекер Python от авторов ruff (Astral);
+      #   lua_ls — Lua (в т.ч. для правок nvim-конфигов).
       lsp = {
         enable = true;
         servers = {
           nixd.enable = true;
+          ruff.enable = true;
+          ty.enable = true;
+          lua_ls.enable = true;
         };
       };
 
@@ -80,11 +91,5 @@
       lualine.enable = true;
       gitsigns.enable = true;
     };
-
-    # lua-language-server берётся из extraPackages выше; без этого вызова
-    # nvim-lspconfig не запустит его (сервер не включён в servers).
-    extraConfigLua = ''
-      require'lspconfig'.lua_ls.setup{}
-    '';
   };
 }
