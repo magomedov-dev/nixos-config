@@ -21,8 +21,8 @@ A **NixOS system configuration** built on flake + home-manager. Host: `lucienne`
   - `networking.nix` — NetworkManager + iwd, firewall (SSH)
   - `nix-settings.nix` — flakes, auto-optimise, weekly GC; `nix-ld.nix` — dynamic linker for foreign binaries
   - `locale.nix` — Europe/Moscow, en_US.UTF-8; `fonts.nix` — JetBrains Mono/Fira Code/Hack Nerd Fonts
-  - `security.nix` — polkit, sudo, gnome-keyring PAM, gpg-agent
-  - `desktop/gnome.nix` — GNOME 50, Wayland-only (GDM; `programs.xwayland.enable` for X11 apps)
+  - `security.nix` — polkit, sudo, gnome-keyring PAM; gpg-agent WITHOUT SSH support (GPG signing only, `pinentryPackage = pinentry-gnome3` — with `services.xserver.enable = false` nixpkgs autodetect would pick curses) — the SSH agent is gcr-ssh-agent from GNOME (enabled by default alongside gnome-keyring); do NOT set `programs.gnupg.agent.enableSSHSupport = true`
+  - `desktop/gnome.nix` — GNOME 50, Wayland-only (GDM; `programs.xwayland.enable` for X11 apps). Core bundles pinned explicitly (core-os-services/core-shell/core-apps on; core-developer-tools, games, gnome-software off; rygel off — DLNA server not needed). Trim default apps via `environment.gnome.excludePackages` (16 excluded: epiphany, geary, totem, yelp, gnome-console — Ghostty instead, gnome-tour, gnome-user-docs, gnome-connections, gnome-maps, gnome-weather, gnome-contacts, gnome-characters, gnome-music, showtime, snapshot, simple-scan), NOT by disabling core-apps: system-level hooks (portals, seahorse/sushi wiring) keep working while the packages just drop out
   - `virtualisation/docker.nix` — Docker + daily prune; `virtualisation/libvirt.nix` — QEMU/KVM + virt-manager + swtpm
   - `programs/vpn.nix` — AmneziaVPN
 - `modules/home/` — shared Home Manager modules, one concern per file, registered in `default.nix`:
@@ -65,6 +65,7 @@ Known remaining differences from upstream (intentional or not yet synced): none 
 
 ## Gotchas
 
+- Only one process can own `SSH_AUTH_SOCK`: gcr-ssh-agent (GNOME, starts with gnome-keyring) vs gpg-agent `enableSSHSupport`. Current choice: **gcr for SSH, gpg-agent for GPG signing only** (`programs.gnupg.agent.enableSSHSupport = false` in security.nix). Without it the two agents fight: GUI apps inherit gcr's socket from the systemd session, terminals got gpg-agent's via extraInit — keys added with `ssh-add` in a terminal were invisible to GUI and vice versa. To flip (GPG auth subkeys / YubiKey as SSH keys): `enableSSHSupport = true` + `services.gnome.gcr-ssh-agent.enable = false` in desktop/gnome.nix.
 - `hardware-configuration.nix` is the REAL file from the target machine (verified against the running system: NixOS 26.05, Ryzen 5 5500U, NVMe with ext4 root + FAT32 ESP). No placeholder remains. Keep using by-uuid paths; note /boot mount options fmask/dmask=0077.
 - Don't add new flake inputs without `inputs.nixpkgs.follows = "nixpkgs"` — it prevents duplicate nixpkgs evals.
 - Never edit `flake.lock` by hand; use `nix flake update` (or `nix flake lock --update-input <name>`).
