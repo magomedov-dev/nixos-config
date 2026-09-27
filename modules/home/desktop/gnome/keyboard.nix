@@ -40,9 +40,21 @@
   };
 
   dconf.settings."org/gnome/desktop/wm/keybindings" = {
+    # --- Переключение раскладки ---
     switch-input-source = [ "<Alt>Shift_L" ];
     switch-input-source-backward = [ "<Shift>Alt_L" ];
+
+    # --- Окна ---
+    # close = <Super>q — привычное закрытие окна вместо дефолтного <Alt>F4.
     close = [ "<Super>q" ];
+    # Кнопки максимизации/восстановления — как во всех ОС.
+    # Дефолт GNOME тоже <Super>Up/Down; Super+Left/Right — тайлинг на
+    # половину экрана (дефолт называется begin-resize/edge-tiling, а эти
+    # биндинги в схеме уже есть, фиксируем явно).
+    maximize = [ "<Super>Up" ];
+    unmaximize = [ "<Super>Down" ];
+    toggle-maximized = [ "<Alt>F10" ];
+    minimize = [ "<Super>h" ];
 
     # Alt+Tab / переключение окон: в live dconf эти ключи оказались
     # затёрты пустыми массивами (наследие ручных экспериментов до flake),
@@ -66,6 +78,22 @@
       "<Shift><Super>Above_Tab"
       "<Shift><Alt>Above_Tab"
     ];
+
+    # --- Рабочие столы ---
+    # Переключение на соседний стол: дефолт GNOME (Super+Page_Up/Down и
+    # CTRL+ALT+стрелки) дополнен удобными Super+стрелки.
+    switch-to-workspace-left = [
+      "<Super>Page_Up"
+      "<Super><Alt>Left"
+      "<Control><Alt>Left"
+    ];
+    switch-to-workspace-right = [
+      "<Super>Page_Down"
+      "<Super><Alt>Right"
+      "<Control><Alt>Right"
+    ];
+    # Переключение на стол 1..4 и перенос туда окна — см. keybindings.nix,
+    # там же заданы Super+N / Super+Shift+N.
 
     # Перемещение окон между рабочими столами (дефолты GNOME).
     move-to-workspace-left = [

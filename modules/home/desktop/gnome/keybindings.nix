@@ -1,28 +1,25 @@
-# Пользовательские хоткеи запуска приложений (custom keybindings GNOME).
+# Пользовательские хоткеи: запуск приложений (media-keys) и удобные
+# переключатели рабочих столов (wm/keybindings), которых нет в дефолте GNOME.
 #
-# Механика: org/gnome/settings-daemon/plugins/media-keys хранит два уровня —
-# список путей custom-keybindings и подпапки customN с тройкой
+# Механика media-keys: org/gnome/settings-daemon/plugins/media-keys хранит
+# два уровня — список путей custom-keybindings и подпапки customN с тройкой
 # name/command/binding. При добавлении/удалении привязки менять надо ОБА
 # уровня: забыть путь в списке — хоткей не заведётся; забыть подпапку —
 # dconf ругается на сироту. Пути — часть ключа, переименовывать нельзя
 # (GNOME идентифицирует привязку по пути).
 #
-# Здесь Super+Return — терминал (ghostty), Super+f — браузер (zen),
-# Super+e — файлы (nautilus). Синтаксис биндинга: <Super>, <Alt>, <Ctrl>,
-# <Shift>, клавиши — Return, plus, F1… и т.п.
+# Синтаксис биндинга: <Super>, <Alt>, <Ctrl>, <Shift>; клавиши — Return,
+# Tab, F1…, Above_Tab (клавиша над Tab, `~`), KP_* (нумпад).
 #
 # Нюансы, о которые обычно спотыкаются:
-#   - command выполняется как строка шелла (g_spawn_command_line_async), но
-#     $HOME и ~ НЕ раскрываются на некоторых версиях — надёжнее абсолютные
-#     пути или команды без переменных;
-#   - запускает gnome-session, поэтому PATH — системный (/run/current-system
-#     /sw/bin); команды из home-профиля доступны, т.к. тот в том же PATH;
-#   - биндинги Super+клавиша перехватываются Shell раньше окон — на них
-#     нельзя вешать то, что должно работать «только внутри приложения».
-#
-# Не путать с keyboard.nix (раскладка и вм-биндинги вроде close/Super+q)
-# и с mutter'овским overlay-key (одиночное Super — Обзор, настраивается
-# отдельно, здесь не трогается).
+#   - command выполняется gnome-session'ом: PATH системный
+#     (/run/current-system/sw/bin) + home-профиль; $HOME и ~ в команде
+#     надёжнее не использовать (раскрываются не всегда);
+#   - Super+клавиша перехватывается Shell раньше окон — на них вешают
+#     только глобальные действия;
+#   - вм-биндинги (workspace, close) живут в keyboard.nix, потому что это
+#     тот же файл org/gnome/desktop/wm/keybindings — дублировать их тут
+#     нельзя (второе определение перезапишет первое).
 { ... }:
 
 {
@@ -52,5 +49,21 @@
       command = "nautilus";
       binding = "<Super>e";
     };
+  };
+
+  # Переключение на стол 1..4 по номеру — дефолт GNOME задаёт только
+  # switch-to-workspace-1 = Super+Home, что малоудобно; здесь — классика
+  # оконных менеджеров Super+N (N — строка клавиатуры, не нумпад).
+  # Симметричный перенос активного окна — Super+Shift+N.
+  dconf.settings."org/gnome/desktop/wm/keybindings" = {
+    switch-to-workspace-1 = [ "<Super>1" ];
+    switch-to-workspace-2 = [ "<Super>2" ];
+    switch-to-workspace-3 = [ "<Super>3" ];
+    switch-to-workspace-4 = [ "<Super>4" ];
+
+    move-to-workspace-1 = [ "<Super><Shift>1" ];
+    move-to-workspace-2 = [ "<Super><Shift>2" ];
+    move-to-workspace-3 = [ "<Super><Shift>3" ];
+    move-to-workspace-4 = [ "<Super><Shift>4" ];
   };
 }
