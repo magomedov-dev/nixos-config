@@ -125,14 +125,23 @@ in
       sleep-inactive-ac-type = "suspend";
     };
 
-    # Ночной свет: всегда, без графика. Ключевая пара:
-    #   enabled = true + automatic = false → фильтр активен круглосуточно;
-    #   from/to (график) при этом игнорируются, их можно не задавать.
-    # automatic = true означало бы «по закату/рассвету» — не то, что нужно.
+    # Ночной свет: активен круглосуточно, явный график 00:00–23:59.
+    # Ключевая пара:
+    #   enabled = true + automatic = false → расписание из from/to;
+    #   from/to — часы от полуночи (тип d = double): 0.0 = 00:00,
+    #   23 + 59.0 / 60.0 ≈ 23.983 = 23:59 (59 минут / 60; пробелы вокруг
+    #   «/» обязательны — 59.0/60.0 Nix распарсит как путь).
+    # График покрывает все сутки, т.е. фильтр работает всегда — в UI GNOME
+    # так выглядит «ручной график на весь день». automatic = true означало
+    # бы «по закату/рассвету» — не то, что нужно.
     # Температура 2700K — дефолт GNOME (тёплый, но ещё читаемый).
+    # Литеры с точкой сериализуются в double сами (mkValue → mkDouble,
+    # печатается с десятичной точкой); mkDouble явно не нужен.
     "org/gnome/settings-daemon/plugins/color" = {
       night-light-enabled = true;
       night-light-schedule-automatic = false;
+      night-light-schedule-from = 0.0; # 00:00
+      night-light-schedule-to = 23 + 59.0 / 60.0; # 23:59
       night-light-temperature = 2700;
     };
   };
