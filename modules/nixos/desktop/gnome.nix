@@ -51,7 +51,6 @@
     gnome-contacts # контакты
     gnome-characters # таблица символов
     gnome-music # музыкальный плеер
-    showtime # видеоплеер (наследник totem)
     snapshot # камера
     simple-scan # сканер
   ];

@@ -1,4 +1,4 @@
-# Boot configuration.
+# Загрузка системы (systemd-boot, Plymouth, параметры ядра).
 { ... }:
 
 {

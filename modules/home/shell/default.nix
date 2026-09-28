@@ -1,4 +1,4 @@
-# Shell modules: fish, direnv.
+# Shell-модули пользователя: fish, direnv.
 { ... }:
 
 {

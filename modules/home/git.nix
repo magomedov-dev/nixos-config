@@ -1,7 +1,8 @@
-# Git + GitHub CLI.
+# Git + GitHub CLI (gh).
 #
-# Exact copy of upstream modules/home-manager/git.nix: no user identity here —
-# it is set per-host in the user config (users/magomedov/default.nix).
+# Идентичности (user.name/user.email) здесь НЕТ — она задаётся по-хосту в
+# users/magomedov/default.nix. core.editor = nvim — редактор коммит-сообщений
+# (сам nvim в PATH приходит из nixvim, modules/home/editor/neovim.nix).
 { ... }:
 
 {

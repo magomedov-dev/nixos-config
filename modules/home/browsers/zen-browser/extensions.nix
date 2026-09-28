@@ -1,7 +1,15 @@
-{ ... }:
-
-# Расширения, которые политика (policies.json → ExtensionSettings) ставит
-# принудительно, вместо ручной установки из AMO.
+# Расширения Zen, устанавливаемые политикой (policies.json → ExtensionSettings)
+# вместо ручной установки из AMO. Вызывается из zen-browser/default.nix как
+# `import ./extensions.nix { }` — потому файл ФУНКЦИЯ (заголовок `{ ... }:`).
+#
+# Список: uBlock Origin, I still don't care about cookies, Privacy Badger,
+# Decentraleyes, Bitwarden (закреплён), Dark Reader, Simple Translate.
+#
+# Что делает каждый элемент (через helper `extension` ниже):
+#   install_url         — XPI последней версии с AMO;
+#   installation_mode   — normal_installed: ставится автоматически, но может
+#                         быть отключён пользователем в браузере;
+#   default_area        — где кнопка: navbar (панель) / menupanel (пазл).
 #
 # pinned решает ровно одно: где живёт кнопка расширения.
 #   pinned = true  → default_area = "navbar"    — кнопка на панели, то есть
@@ -12,8 +20,10 @@
 # navbar = «Place the extension's button on the toolbar»,
 # menupanel = «Place the extension's button in the extensions panel»).
 #
-# Поэтому закреплён ровно один Bitwarden: остальные ставятся и работают, но
+# поэтому закреплён ровно один Bitwarden: остальные ставятся и работают, но
 # их кнопок на панели нет.
+{ ... }:
+
 let
   extension =
     shortId: guid:

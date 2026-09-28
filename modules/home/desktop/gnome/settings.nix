@@ -74,16 +74,16 @@ in
       # и здесь (`dconf read /org/gnome/shell/app-picker-layout`).
       app-picker-layout = [
         (lib.hm.gvariant.mkArray pairType [
-          (folder "org.gnome.Calendar.desktop" 0)
-          (folder "org.gnome.Settings.desktop" 1)
-          (folder "org.gnome.clocks.desktop" 2)
-          (folder "org.gnome.TextEditor.desktop" 3)
-          (folder "nixos-manual.desktop" 4)
-          (folder "org.gnome.Calculator.desktop" 5)
-          (folder "bcc52181-191e-4c30-a6a6-28980f4dcded" 6)
-          (folder "c2970445-7a5b-4972-b1b4-5b0766a90ccd" 7)
-          (folder "Utilities" 8)
-          (folder "System" 9)
+          (folder "System" 0)
+          (folder "Utilities" 1)
+          (folder "bcc52181-191e-4c30-a6a6-28980f4dcded" 2)
+          (folder "c2970445-7a5b-4972-b1b4-5b0766a90ccd" 3)
+          (folder "org.gnome.Settings.desktop" 4)
+          (folder "org.gnome.Calendar.desktop" 5)
+          (folder "org.gnome.clocks.desktop" 6)
+          (folder "org.gnome.TextEditor.desktop" 7)
+          (folder "org.gnome.Calculator.desktop" 8)
+          (folder "nixos-manual.desktop" 9)
         ])
       ];
     };

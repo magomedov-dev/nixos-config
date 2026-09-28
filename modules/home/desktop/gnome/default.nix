@@ -1,4 +1,5 @@
-# GNOME desktop settings via Home Manager (dconf).
+# GNOME-модули пользователя (dconf): настройки, обои, раскладка/хоткеи,
+# расширения Shell.
 { ... }:
 
 {

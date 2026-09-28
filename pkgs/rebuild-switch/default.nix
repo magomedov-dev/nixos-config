@@ -1,4 +1,11 @@
-{ writeShellApplication }:
+# Команда `rebuild`: обновить lock-файл flake и переключить систему.
+#
+# Каталог flake берётся из $NIX_CONFIG_DIR, иначе —
+# $XDG_PROJECTS_DIR/nixos-config (XDG-каталог задаётся в modules/home/xdg.nix).
+# sudo без пароля только для nixos-rebuild — см. modules/nixos/security.nix.
+{
+  writeShellApplication,
+}:
 
 writeShellApplication {
   name = "rebuild";

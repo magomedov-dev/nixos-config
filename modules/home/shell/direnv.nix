@@ -1,5 +1,8 @@
-# direnv + nix-direnv: per-project environments from .envrc.
-{ config, lib, pkgs, ... }:
+# direnv + nix-direnv: окружения проектов из .envrc.
+#
+# nix-direnv кэширует окружение flake/devshell — `nix develop` и `use flake`
+# не пересобираются при каждом cd. Нужен fzf из fish.nix для Ctrl+T-навигации.
+{ ... }:
 
 {
   programs.direnv = {
@@ -7,6 +10,7 @@
     nix-direnv.enable = true;
   };
 
-  # Silence the default hook noise
-  programs.bash.enable = true; # keep bash as fallback login shell
+  # bash как запасной шелл (пользовательский login-shell — fish,
+  # hosts/lucienne/default.nix).
+  programs.bash.enable = true;
 }

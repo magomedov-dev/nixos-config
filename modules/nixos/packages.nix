@@ -7,7 +7,11 @@
 
 {
   environment.systemPackages = with pkgs; [
-    vim
+    # Системный neovim (стоковый конфиг) — запас для root, recovery,
+    # системных сервисов ($EDITOR для них). У пользователя в PATH свой nvim
+    # из nixvim (modules/home/editor/neovim.nix, /etc/profiles/per-user),
+    # поэтому в интерактивной сессии используется именно он.
+    neovim
     git
     curl
     wget
@@ -16,4 +20,15 @@
     usbutils # lsusb
     inxi # сводка по железу
   ];
+
+  # EDITOR/VISUAL = nvim для всей системы. Перекрывает mkDefault "nano"
+  # из nixpkgs (programs/environment.nix) через более высокий приоритет.
+  # У пользователя core.editor = nvim в git-конфиге задаётся отдельно
+  # (modules/home/git.nix).
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+    viAlias = true;
+    vimAlias = true;
+  };
 }

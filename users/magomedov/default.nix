@@ -1,7 +1,9 @@
-# Home Manager config for user magomedov on host lucienne.
+# Home Manager-конфиг пользователя magomedov на хосте lucienne.
 #
-# Mirrors upstream home/magomedov/lucienne.nix: per-host git identity plus
-# home-manager basics; shared modules come from modules/home (flake.nix).
+# Здесь только то, что привязано к конкретному пользователю/хосту: базовые
+# параметры home, git-идентичность (по-хосту!), аватар. Все общие модули
+# (fish, терминалы, редакторы, GNOME) подключаются из modules/home через
+# flake.nix — их сюда переносить не нужно.
 { ... }:
 
 {

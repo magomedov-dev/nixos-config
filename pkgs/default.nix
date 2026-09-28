@@ -1,6 +1,8 @@
-# Local packages built from this flake.
+# Локальные пакеты, собираемые из этого flake.
 #
-# Used as `packages.<system>` in flake.nix so you can run `nix build .#<name>`.
+# Экспортируются как packages.<system> во flake.nix (nix build .#<name>)
+# И подключаются как оверей localPackages — поэтому они доступны и в
+# home-модулях с useGlobalPkgs (например, rebuild-switch в cli/core-tools.nix).
 { pkgs }:
 
 {

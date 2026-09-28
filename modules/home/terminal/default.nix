@@ -1,4 +1,4 @@
-# Terminal modules: ghostty, yazi, zellij.
+# Терминальные модули пользователя: ghostty, yazi, zellij.
 { ... }:
 
 {

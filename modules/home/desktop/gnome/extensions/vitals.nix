@@ -22,9 +22,9 @@
     hide-zeros = false; # показывать и нулевые значения
     hot-sensors = [
       # то, что видно прямо в панели
+      "__temperature_avg__"
       "_memory_usage_"
       "_processor_usage_"
-      "__temperature_avg__"
     ];
     icon-style = 1;
     menu-centered = false; # меню прижато к элементу панели, не к центру экрана

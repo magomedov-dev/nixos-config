@@ -1,12 +1,12 @@
-# Nixpkgs overlays for this flake.
+# Nixpkgs-овереи flake.
 #
-# Imported at the NixOS level in flake.nix. Since home-manager.useGlobalPkgs
-# is enabled, these overlays apply to both system and user packages.
+# Подключаются на уровне NixOS во flake.nix. Так как home-manager
+# использует useGlobalPkgs, овереи действуют и на системные, и на
+# пользовательские пакеты.
 #
-# Add overlay files and import them below, e.g.:
-#
-#   ./my-overlay.nix containing:
-#     final: prev: { hello = prev.hello.overrideAttrs (old: { ... }); }
+# Новый оверей: положите рядом файл вида
+#   final: prev: { hello = prev.hello.overrideAttrs (old: { ... }); }
+# и добавьте его в список ниже.
 { ... }:
 
 {

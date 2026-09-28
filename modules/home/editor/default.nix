@@ -1,9 +1,9 @@
-# Editor modules: zed, neovim.
+# Модули редакторов: Zed (основной GUI-редактор) и Neovim через nixvim.
 #
-# Language toolchains live in ../cli/dev-tools.nix (upstream layout).
-# Note: zed/languages.nix, zed/lsp.nix and zed/themes.nix are plain data
-# files imported (via `import`) by zed/default.nix — do NOT add them to
-# imports below.
+# Тулчейны языков лежат в ../cli/dev-tools.nix (upstream layout).
+# Внимание: zed/languages.nix, zed/lsp.nix и zed/themes.nix — обычные
+# data-файлы, импортируемые через `import` из zed/default.nix — НЕ добавлять
+# их в imports ниже.
 { ... }:
 
 {
