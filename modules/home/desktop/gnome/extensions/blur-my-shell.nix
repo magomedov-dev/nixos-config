@@ -19,9 +19,17 @@
 #
 # Эффекты применяются при старте сессии — после rebuild-switch может
 # понадобиться перелогин.
-{ ... }:
+#
+# ВАЖНО: пакет расширения здесь ОБЯЗАТЕЛЕН (home.packages ниже) — регистрация
+# в extensions/default.nix (enabled-extensions) сама пакет не ставит. Была
+# грабля: строка home.packages потерялась при правке файла — extension-list
+# знала UUID, но файлов расширения в профиле не было, и после перезапуска
+# сессии blur пропадал («Extension doesn't exist» в gnome-extensions info).
+{ pkgs, ... }:
 
 {
+  home.packages = with pkgs.gnomeExtensions; [ blur-my-shell ];
+
   dconf.settings = {
     "org/gnome/shell/extensions/blur-my-shell" = {
       settings-version = 2;
