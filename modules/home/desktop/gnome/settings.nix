@@ -56,6 +56,7 @@ in
         "dev.zed.Zed.desktop"
         "zen.desktop"
         "google-chrome.desktop"
+        "org.telegram.desktop.desktop"
         "AmneziaVPN.desktop"
         "org.gnome.Nautilus.desktop"
       ];
