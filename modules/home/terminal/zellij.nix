@@ -19,20 +19,27 @@ in
       copy_command = "wl-copy"; # Wayland clipboard
     };
 
-    themes = {
-      gruvbox-material-hard = {
-        fg = theme.foreground;
-        bg = theme.background;
-        black = theme.black;
-        red = theme.red;
-        green = theme.green;
-        yellow = theme.yellow;
-        blue = theme.blue;
-        magenta = theme.magenta;
-        cyan = theme.cyan;
-        white = theme.white;
-        orange = theme.orange; # 9-й material-цвет — акцент zellij
-      };
-    };
+    # Тема пишется в ~/.config/zellij/themes/gruvbox-material-hard.kdl.
+    # ВАЖНО: zellij ожидает в файле узел themes { <имя> { ... } } — если
+    # перечислить цвета «плоско» (как делает toKDL из attrset), zellij падает
+    # с «No theme node found in file». Поэтому собираем KDL-текст руками,
+    # цвета — из файла темы.
+    themes."gruvbox-material-hard" = with theme; ''
+      themes {
+          gruvbox-material-hard {
+              fg "${foreground}"
+              bg "${background}"
+              black "${black}"
+              red "${red}"
+              green "${green}"
+              yellow "${yellow}"
+              blue "${blue}"
+              magenta "${magenta}"
+              cyan "${cyan}"
+              white "${white}"
+              orange "${orange}" // 9-й цвет gruvbox — акцент zellij
+          }
+      }
+    '';
   };
 }
