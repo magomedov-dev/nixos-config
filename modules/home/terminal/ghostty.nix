@@ -1,7 +1,7 @@
 # Терминал Ghostty — максимально полный закомментированный конфиг.
 #
-# Тема: "GruvboxMaterialHard" (кастомная, файл генерируется ниже из
-# modules/home/theme/gruvbox-material-hard.nix — единый источник цветов
+# Тема: "GruvboxDark" (кастомная, файл генерируется ниже из
+# modules/home/theme/gruvbox-dark.nix — единый источник цветов
 # для терминала, fish, zellij, yazi, nixvim и zed).
 # Полный справочник опций: https://ghostty.org/docs/config/reference
 # Здесь собраны ВСЕ опции, актуальные для Linux/GTK (v1.3.1); macOS-only
@@ -20,7 +20,7 @@
 
 let
   # Единая тема (см. файл — править цвета только там):
-  theme = import ../theme/gruvbox-material-hard.nix;
+  theme = import ../theme/gruvbox-dark.nix;
   ansi = with theme; [
     black
     red
@@ -40,11 +40,11 @@ let
     brightWhite
   ];
   # Название темы (файл генерируется ниже через programs.ghostty.themes)
-  themeName = "GruvboxMaterialHard";
+  themeName = "GruvboxDark";
 in
 {
-  # Кастомная тема: HM пишет её в ~/.config/ghostty/themes/GruvboxMaterialHard,
-  # а `theme = "GruvboxMaterialHard"` ниже подключает. Хотите встроенную тему —
+  # Кастомная тема: HM пишет её в ~/.config/ghostty/themes/GruvboxDark,
+  # а `theme = "GruvboxDark"` ниже подключает. Хотите встроенную тему —
   # замените на имя из `ghostty +list-themes`.
   programs.ghostty.themes.${themeName} = {
     palette = lib.imap1 (i: c: "${toString (i - 1)}=${c}") ansi;
@@ -73,8 +73,8 @@ in
       # Тема / цвета
       # ==================================================================
       # Название темы: файл из ~/.config/ghostty/themes/ (наш кастом —
-      # "GruvboxMaterialHard", генерируется из
-      # modules/home/theme/gruvbox-material-hard.nix)
+      # "GruvboxDark", генерируется из
+      # modules/home/theme/gruvbox-dark.nix)
       # или встроенная из `ghostty +list-themes` (или путь к файлу, или
       # "light:Имя,dark:Имя" для светлой/тёмной темы системы).
       # Цвета background/foreground/palette ниже перекрывают тему —
@@ -82,18 +82,18 @@ in
       theme = themeName;
 
       # Цвета, заданные ниже, перекрывают тему. Формат: hex (#RRGGBB или
-      # RRGGBB) или именованный X11-цвет. Эталонные Gruvbox Material Hard
-      # (modules/home/theme/gruvbox-material-hard.nix):
-      # background = "#1d2021";
-      # foreground = "#d4be98";
+      # RRGGBB) или именованный X11-цвет. Эталонные Gruvbox Dark
+      # (modules/home/theme/gruvbox-dark.nix):
+      # background = "#282828";
+      # foreground = "#ebdbb2";
 
       # Палитра на 256 цветов, формат "N=ЦВЕТ" (обычно хватает 0–15,
-      # остальные генерируются из базовых 16). Эталонные Gruvbox Material Hard:
+      # остальные генерируются из базовых 16). Эталонные Gruvbox Dark:
       # palette = [
-      #   "0=#504945"  "1=#ea6962"  "2=#a9b665"  "3=#d8a657"
-      #   "4=#7daea3"  "5=#d3869b"  "6=#89b482"  "7=#d4be98"
-      #   "8=#7c6f64"  "9=#ea6962"  "10=#a9b665" "11=#d8a657"
-      #   "12=#7daea3" "13=#d3869b" "14=#89b482" "15=#d4be98"
+      #   "0=#282828"  "1=#cc241d"  "2=#98971a"  "3=#d79921"
+      #   "4=#458588"  "5=#b16286"  "6=#689d6a"  "7=#a89984"
+      #   "8=#928374"  "9=#fb4934"  "10=#b8bb26" "11=#fabd2f"
+      #   "12=#83a598" "13=#d3869b" "14=#8ec07c" "15=#ebdbb2"
       # ];
       # Генерировать индексы 16–255 из базовых 16 (по умолчанию false —
       # legacy-программы рассчитывают на стандартную палитру xterm):
@@ -102,9 +102,9 @@ in
       # palette-harmonious = true;
 
       # Цвета выделения. Без них — инверсия фона/текста. Спец-значения:
-      # "cell-foreground", "cell-background". Эталонные Gruvbox Material Hard:
-      # selection-foreground = "#d4be98";
-      # selection-background = "#3c3836";
+      # "cell-foreground", "cell-background". Эталонные Gruvbox Dark:
+      # selection-foreground = "#ebdbb2";
+      # selection-background = "#665c54";
       # Очищать выделение при наборе текста (по умолчанию true):
       # selection-clear-on-typing = true;
       # Очищать выделение после копирования (по умолчанию false):
@@ -113,10 +113,10 @@ in
       # selection-word-chars = " \t'\"│`|:;,()[]{}<>$";
 
       # Курсор: цвет (или "cell-foreground"/"cell-background"), прозрачность
-      # 0..1, стиль и мигание. Эталонные Gruvbox Material Hard (курсор — fg):
-      # cursor-color = "#d4be98";
+      # 0..1, стиль и мигание. Эталонные Gruvbox Dark (курсор — fg):
+      # cursor-color = "#ebdbb2";
       # cursor-opacity = 1.0;
-      # cursor-text = "#1d2021";
+      # cursor-text = "#282828";
       cursor-style = "block"; # block | bar | underline | block_hollow
       # cursor-style-blink = true;      # true | false; не задано = DEC-режим 12
       # Переходить в позицию клика по промпту (нужна shell-интеграция; fish 4
@@ -127,7 +127,7 @@ in
       # search-foreground = "#1f1e1d";
       # search-background = "#d6a35c";
       # search-selected-foreground = "#1f1e1d";
-      # search-selected-background = "#d8a657";
+      # search-selected-background = "#fabd2f";
 
       # Минимальный контраст текст/фон по WCAG (1..21). 1 = не проверять,
       # 1.1 = защита от невидимого текста, 3+ = всегда читаемо:

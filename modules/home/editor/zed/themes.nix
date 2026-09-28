@@ -1,46 +1,43 @@
-# Zed-тема "Gruvbox Material Hard" — зеркало modules/home/theme/gruvbox-material-hard.nix.
+# Zed-тема "Gruvbox Dark" — зеркало modules/home/theme/gruvbox-dark.nix
+# (morhetz/gruvbox, dark, medium contrast).
 #
 # Это ФАЙЛ-ДАННЫХ, импортируется через `import ./themes.nix` из zed/default.nix
 # (в imports НЕ добавлять). Формат: https://zed.dev/schema/themes/v0.2.0.json.
 #
 # Цвета НЕ дублируются вручную: базовые/UI-слоты берутся из файла темы
-# (theme = import ../theme/gruvbox-material-hard.nix), синт-маппинги ниже —
-# из colors/gruvbox-material.vim (sainnhe/gruvbox-material, dark hard):
-#   keyword/statement → red, operator/tag/label/title → orange,
-#   type/special → yellow, function/string → green, constant → aqua,
-#   identifier/property/variable → blue, boolean/number/preproc → purple,
-#   comment → grey1, diagnostic-фоны → bg_visual_* из upstream.
-# Отступ-syntax (4-й элемент) не используется — colorscheme не задаёт.
+# (theme = import ../../theme/gruvbox-dark.nix), синт-маппинги ниже — из
+# colors/gruvbox.vim (morhetz/gruvbox, dark):
+#   keyword/statement → red, operator → fg1 (Normal), type → yellow,
+#   special/storageclass → orange, function → green bold, string → green,
+#   constant/number/boolean → purple, preproc → aqua, identifier → blue,
+#   comment → gray, title/directory → green bold.
 let
-  theme = import ../../theme/gruvbox-material-hard.nix;
+  theme = import ../../theme/gruvbox-dark.nix;
 
-  # Нормализация: Zed принимает "#RRGGBB"; добавляем альфу "FF" там, где
-  # нужна непрозрачность, и берём цвета из файла темы как есть.
   c = theme;
-  ui = {
-    bg0 = c.background; # #1d2021 — фон редактора
-    bg1 = c.softBackground; # #282828 — приподнятые поверхности
-    bg3 = c.borderDim; # #3c3836 — рамки/визуал
-    bg5 = c.border; # #504945 — номера строк/борды
-    statusline = "#32302f"; # bg_statusline2 (hard)
-    fg0 = c.foreground; # #d4be98
-    fg1 = "#ddc7a1"; # fg1 (hard) — активные элементы
-    grey0 = "#7c6f64";
-    grey1 = "#928374";
-    grey2 = "#a89984";
-    # Фоны визуальных выделений/диагностики (hard):
-    visualRed = "#442e2d";
-    visualYellow = "#473c29";
-    visualGreen = "#333e34";
-    visualBlue = "#2e3b3b";
-    visualPurple = "#3c333b";
-    diffRed = "#3c1f1e";
-    diffGreen = "#32361a";
-    diffBlue = "#0d3138";
+  ui = rec {
+    bg0 = c.background; # #282828 — фон редактора
+    bg1 = c.softBackground; # #3c3836 — приподнятые поверхности
+    bg2 = c.borderDim; # #504945 — попапы
+    bg3 = c.border; # #665c54 — рамки/визуал
+    bg4 = "#7c6f64"; # номера строк
+    statusline = bg1; # StatusLine = bg2 inverted → тёмная строка
+    fg0 = "#fbf1c7"; # light0 — яркий текст
+    fg1 = c.foreground; # #ebdbb2 — основной текст
+    fg2 = "#d5c4a1"; # приглушённый
+    gray = "#928374"; # комментарии
+    visualGreen = "#4e5443"; # фон Search (bg0-зелёный под цвет темы)
+    visualBlue = "#3a4b52"; # фон document_highlight.read
+    visualRed = "#57332f"; # фон document_highlight.write
+    visualYellow = "#54422a"; # фон search.match
+    visualPurple = "#4d3a44"; # фон hint
+    diffGreen = "#394634"; # diff-ханки
+    diffRed = "#543028";
+    diffBlue = "#334d59";
   };
 
-  # Синтаксическая раскраска (взята из vim-colorscheme, см. шапку).
-  # font_style/font_weight: null = наследуется; строки = "italic"/"normal", 700 = bold.
+  # Синтаксическая раскраска (из vim-colorscheme, см. шапку).
+  # font_style/font_weight: null = наследуется; строка = "italic"/"normal", 700 = bold.
   syntax = {
     attribute = {
       color = c.orange;
@@ -53,17 +50,17 @@ let
       font_weight = null;
     };
     comment = {
-      color = ui.grey1;
+      color = ui.gray;
       font_style = "italic";
       font_weight = null;
     };
     "comment.doc" = {
-      color = ui.grey1;
+      color = ui.gray;
       font_style = "italic";
       font_weight = null;
     };
     constant = {
-      color = c.cyan;
+      color = c.purple;
       font_style = null;
       font_weight = null;
     };
@@ -90,12 +87,12 @@ let
     function = {
       color = c.green;
       font_style = null;
-      font_weight = null;
-    };
+      font_weight = 700;
+    }; # Function = GreenBold
     "function.definition" = {
       color = c.green;
       font_style = null;
-      font_weight = null;
+      font_weight = 700;
     };
     "function.special" = {
       color = c.yellow;
@@ -103,7 +100,7 @@ let
       font_weight = null;
     };
     hint = {
-      color = c.cyan;
+      color = c.blueDim;
       font_style = null;
       font_weight = null;
     };
@@ -113,10 +110,10 @@ let
       font_weight = null;
     };
     label = {
-      color = c.orange;
+      color = c.red;
       font_style = null;
       font_weight = null;
-    };
+    }; # Label = Red
     link_text = {
       color = c.blue;
       font_style = null;
@@ -133,12 +130,12 @@ let
       font_weight = null;
     };
     operator = {
-      color = c.orange;
+      color = ui.fg1;
       font_style = null;
       font_weight = null;
-    };
+    }; # Operator = Normal
     predictive = {
-      color = ui.grey0;
+      color = ui.gray;
       font_style = "italic";
       font_weight = null;
     };
@@ -148,17 +145,17 @@ let
       font_weight = null;
     };
     punctuation = {
-      color = ui.fg0;
+      color = ui.fg2;
       font_style = null;
       font_weight = null;
     };
     "punctuation.bracket" = {
-      color = ui.fg0;
+      color = ui.fg2;
       font_style = null;
       font_weight = null;
     };
     "punctuation.delimiter" = {
-      color = ui.fg0;
+      color = ui.fg2;
       font_style = null;
       font_weight = null;
     };
@@ -168,32 +165,32 @@ let
       font_weight = null;
     };
     "punctuation.special" = {
-      color = c.yellow;
+      color = c.orange;
       font_style = null;
       font_weight = null;
-    };
+    }; # Special = Orange
     string = {
       color = c.green;
       font_style = null;
       font_weight = null;
-    };
+    }; # improved_strings=0
     "string.escape" = {
-      color = c.yellow;
+      color = c.orange;
       font_style = null;
       font_weight = null;
     };
     "string.regex" = {
-      color = c.cyan;
+      color = c.green;
       font_style = null;
       font_weight = null;
     };
     "string.special" = {
-      color = c.cyan;
+      color = c.orange;
       font_style = null;
       font_weight = null;
     };
     "string.special.symbol" = {
-      color = c.cyan;
+      color = c.orange;
       font_style = null;
       font_weight = null;
     };
@@ -201,17 +198,17 @@ let
       color = c.orange;
       font_style = null;
       font_weight = null;
-    };
+    }; # Tag = Orange
     "text.literal" = {
       color = c.green;
       font_style = null;
       font_weight = null;
     };
     title = {
-      color = c.orange;
+      color = c.green;
       font_style = null;
       font_weight = 700;
-    };
+    }; # Title = GreenBold
     type = {
       color = c.yellow;
       font_style = null;
@@ -246,7 +243,7 @@ let
       color = c.blue;
       font_style = null;
       font_weight = null;
-    };
+    }; # Identifier = Blue
     "variable.special" = {
       color = c.purple;
       font_style = null;
@@ -263,10 +260,10 @@ let
       font_weight = null;
     };
     namespace = {
-      color = c.purple;
+      color = c.cyan;
       font_style = null;
       font_weight = null;
-    };
+    }; # Structure = Aqua
     selector = {
       color = c.orange;
       font_style = null;
@@ -280,18 +277,18 @@ let
   };
 in
 {
-  gruvbox-material-hard = {
+  gruvbox-dark = {
     "$schema" = "https://zed.dev/schema/themes/v0.2.0.json";
-    "name" = "Gruvbox Material Hard";
+    "name" = "Gruvbox Dark";
     "author" = "magomedov <magomedov.dev@proton.me>";
     "themes" = [
       {
-        "name" = "Gruvbox Material Hard";
+        "name" = "Gruvbox Dark";
         "appearance" = "dark";
         "style" = {
           # --- Рамки/поверхности ---
           "border" = ui.bg3;
-          "border.variant" = ui.bg3;
+          "border.variant" = ui.bg2;
           "border.focused" = c.accent;
           "border.selected" = c.accent;
           "border.transparent" = "#00000000";
@@ -299,26 +296,26 @@ in
           "elevated_surface.background" = ui.bg1;
           "surface.background" = ui.bg1;
           "background" = "${ui.bg0}FF";
-          "element.background" = ui.bg3;
-          "element.hover" = "${ui.bg3}FF";
-          "element.active" = "${ui.bg5}FF";
-          "element.selected" = ui.bg5;
+          "element.background" = ui.bg2;
+          "element.hover" = "${ui.bg2}FF";
+          "element.active" = "${ui.bg3}FF";
+          "element.selected" = ui.bg3;
           "element.disabled" = ui.bg1;
-          "drop_target.background" = "#d4be9825";
+          "drop_target.background" = "#ebdbb225";
           "ghost_element.background" = "#00000000";
-          "ghost_element.hover" = "${ui.bg3}FF";
-          "ghost_element.active" = "${ui.bg5}FF";
-          "ghost_element.selected" = ui.bg5;
+          "ghost_element.hover" = "${ui.bg2}FF";
+          "ghost_element.active" = "${ui.bg3}FF";
+          "ghost_element.selected" = ui.bg3;
           "ghost_element.disabled" = null;
 
           # --- Текст ---
-          "text" = "${ui.fg0}FF";
-          "text.muted" = ui.grey1;
-          "text.placeholder" = "${ui.grey0}FF";
-          "text.disabled" = ui.grey1;
+          "text" = "${ui.fg1}FF";
+          "text.muted" = ui.fg2;
+          "text.placeholder" = "${ui.gray}FF";
+          "text.disabled" = ui.gray;
           "text.accent" = "${c.accent}FF";
           "icon" = "#ffffffff";
-          "icon.muted" = ui.grey1;
+          "icon.muted" = ui.fg2;
           "icon.disabled" = null;
           "icon.placeholder" = null;
           "icon.accent" = null;
@@ -332,7 +329,7 @@ in
           "tab.inactive_background" = "${ui.bg0}FF";
           "tab.active_background" = "${ui.bg1}FF";
           "search.match_background" = ui.visualYellow;
-          "search.active_match_background" = ui.visualBlue;
+          "search.active_match_background" = ui.visualGreen;
           "panel.background" = "${ui.bg0}FF";
           "panel.focused_border" = c.accent;
           "pane.focused_border" = c.accent;
@@ -344,50 +341,50 @@ in
           "scrollbar.track.border" = "#00000000";
 
           # --- Редактор ---
-          "editor.foreground" = "${ui.fg0}FF";
+          "editor.foreground" = "${ui.fg1}FF";
           "editor.background" = "${ui.bg0}FF";
           "editor.gutter.background" = "${ui.bg0}FF";
           "editor.subheader.background" = ui.bg1;
           "editor.active_line.background" = "${ui.bg1}FF";
-          "editor.highlighted_line.background" = ui.visualGreen;
-          "editor.line_number" = ui.bg5;
-          "editor.active_line_number" = ui.fg1;
+          "editor.highlighted_line.background" = ui.bg2;
+          "editor.line_number" = ui.bg4;
+          "editor.active_line_number" = ui.fg0;
           "editor.hover_line_number" = null;
-          "editor.invisible" = ui.grey0;
-          "editor.wrap_guide" = ui.bg3;
+          "editor.invisible" = ui.gray;
+          "editor.wrap_guide" = ui.bg2;
           "editor.active_wrap_guide" = null;
           "editor.document_highlight.read_background" = ui.visualBlue;
           "editor.document_highlight.write_background" = ui.visualRed;
 
           # --- Терминал (встроенный в Zed): слоты = файл темы ---
           "terminal.background" = "${ui.bg0}FF";
-          "terminal.foreground" = ui.fg0;
-          "terminal.bright_foreground" = ui.fg1;
-          "terminal.dim_foreground" = ui.grey1;
+          "terminal.foreground" = ui.fg1;
+          "terminal.bright_foreground" = ui.fg0;
+          "terminal.dim_foreground" = ui.gray;
           "terminal.ansi.black" = c.black;
           "terminal.ansi.bright_black" = c.brightBlack;
-          "terminal.ansi.dim_black" = "#141617";
+          "terminal.ansi.dim_black" = "#1d2021";
           "terminal.ansi.red" = c.red;
           "terminal.ansi.bright_red" = c.brightRed;
-          "terminal.ansi.dim_red" = "#c14a4a";
+          "terminal.ansi.dim_red" = "#9d0006";
           "terminal.ansi.green" = c.green;
           "terminal.ansi.bright_green" = c.brightGreen;
-          "terminal.ansi.dim_green" = "#6c782e";
+          "terminal.ansi.dim_green" = "#79740e";
           "terminal.ansi.yellow" = c.yellow;
           "terminal.ansi.bright_yellow" = c.brightYellow;
-          "terminal.ansi.dim_yellow" = "#b47109";
+          "terminal.ansi.dim_yellow" = "#b57614";
           "terminal.ansi.blue" = c.blue;
           "terminal.ansi.bright_blue" = c.brightBlue;
-          "terminal.ansi.dim_blue" = "#45707a";
+          "terminal.ansi.dim_blue" = "#076678";
           "terminal.ansi.magenta" = c.magenta;
           "terminal.ansi.bright_magenta" = c.brightMagenta;
-          "terminal.ansi.dim_magenta" = "#945e80";
+          "terminal.ansi.dim_magenta" = "#8f3f71";
           "terminal.ansi.cyan" = c.cyan;
           "terminal.ansi.bright_cyan" = c.brightCyan;
-          "terminal.ansi.dim_cyan" = "#4c7a5d";
+          "terminal.ansi.dim_cyan" = "#427b58";
           "terminal.ansi.white" = c.white;
           "terminal.ansi.bright_white" = c.brightWhite;
-          "terminal.ansi.dim_white" = ui.grey0;
+          "terminal.ansi.dim_white" = ui.bg4;
 
           # --- Ссылки/версионирование ---
           "link_text.hover" = c.blue;
@@ -412,13 +409,13 @@ in
           "error" = "${c.red}FF";
           "error.background" = "${ui.visualRed}FF";
           "error.border" = c.red;
-          "hidden" = ui.grey0;
+          "hidden" = ui.gray;
           "hidden.background" = null;
           "hidden.border" = null;
-          "hint" = "${c.cyan}FF";
+          "hint" = "${c.blueDim}FF";
           "hint.background" = "${ui.visualPurple}FF";
-          "hint.border" = c.cyan;
-          "ignored" = ui.grey0;
+          "hint.border" = c.blueDim;
+          "ignored" = ui.bg4;
           "ignored.background" = null;
           "ignored.border" = null;
           "info" = "${c.blue}FF";
@@ -427,7 +424,7 @@ in
           "modified" = "${c.blue}FF";
           "modified.background" = null;
           "modified.border" = null;
-          "predictive" = ui.grey0;
+          "predictive" = ui.bg4;
           "predictive.background" = null;
           "predictive.border" = null;
           "renamed" = null;
@@ -472,8 +469,8 @@ in
           # --- Игроки (мультикурсоры) и акценты ---
           "players" = [
             {
-              "cursor" = "${ui.fg0}FF";
-              "background" = "${ui.fg0}FF";
+              "cursor" = "${ui.fg1}FF";
+              "background" = "${ui.fg1}FF";
               "selection" = "${ui.bg3}FF";
             }
             {

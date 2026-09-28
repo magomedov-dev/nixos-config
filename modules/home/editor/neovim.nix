@@ -49,14 +49,14 @@
       smartcase = true;
     };
 
-    # Тема в тон остальному окружению: Gruvbox Material Hard — единый источник
-    # цветов modules/home/theme/gruvbox-material-hard.nix (ghostty, fish,
-    # zellij, yazi, Zed). settings.background = "hard" — самый тёмный вариант
-    # палитры (bg0 #1d2021), задаёт g:gruvbox_material_background до загрузки
+    # Тема в тон остальному окружению: Gruvbox Dark (morhetz/gruvbox) —
+    # единый источник цветов modules/home/theme/gruvbox-dark.nix (ghostty,
+    # fish, zellij, yazi, Zed). settings.contrast_dark = "medium" — дефолт
+    # схемы (s:bg0 = #282828); задаёт g:gruvbox_contrast_dark до загрузки
     # схемы (это g:-переменная, а не опция nixvim — поэтому через settings).
-    colorschemes.gruvbox-material = {
+    colorschemes.gruvbox = {
       enable = true;
-      settings.background = "hard";
+      settings.contrast_dark = "medium";
     };
 
     plugins = {

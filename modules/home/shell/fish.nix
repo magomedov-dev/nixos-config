@@ -1,7 +1,7 @@
 # Fish shell + modern CLI-заменители (eza, zoxide, fzf).
 #
 # Состав модуля:
-#   - сам fish (programs.fish): приветствие, тема Gruvbox Material Hard, алиасы;
+#   - сам fish (programs.fish): приветствие, тема Gruvbox Dark, алиасы;
 #   - eza  — замена ls (иконки, git-статус);
 #   - zoxide — умный cd (команда `z`, запоминает частые директории);
 #   - fzf  — нечёткий поиск (Ctrl+R по истории, Ctrl+T по файлам);
@@ -26,7 +26,7 @@
 
 let
   # Единая тема (см. файл — править цвета только там):
-  theme = import ../theme/gruvbox-material-hard.nix;
+  theme = import ../theme/gruvbox-dark.nix;
   # "#rrggbb" -> "rr/gg/bb" — формат цвета в OSC-последовательностях
   osc =
     c:
@@ -86,8 +86,8 @@ in
       set -g fish_greeting
 
       # ----------------------------------------------------------------
-      # Тема: Gruvbox Material Hard (акцент — жёлтый #d8a657).
-      # Источник цветов: modules/home/theme/gruvbox-material-hard.nix —
+      # Тема: Gruvbox Dark (morhetz/gruvbox; акцент — жёлтый #fabd2f).
+      # Источник цветов: modules/home/theme/gruvbox-dark.nix —
       # ТОТ ЖЕ, что у ghostty. Функция шлёт OSC 4/10/11 и перезаписывает
       # палитру терминала; в ghostty она уже совпадает с его темой (no-op),
       # а в других терминалах наводит те же цвета. Подсветка синтаксиса
@@ -95,7 +95,7 @@ in
       # автоматически становится gruvbox-овской.
       #
       # Варианты вызова:
-      #   theme_gruvbox        ← сейчас (dark hard)
+      #   theme_gruvbox        ← сейчас (dark medium)
       # ----------------------------------------------------------------
       theme_gruvbox
     '';
@@ -154,9 +154,9 @@ in
   # (eza/zoxide/fzf as programs.* provide their own packages)
 
   # ----------------------------------------------------------------------
-  # Функция theme_gruvbox — зеркалит тему ghostty "GruvboxMaterialHard".
+  # Функция theme_gruvbox — зеркалит тему ghostty "GruvboxDark".
   #
-  # Источник цветов: modules/home/theme/gruvbox-material-hard.nix (единый
+  # Источник цветов: modules/home/theme/gruvbox-dark.nix (единый
   # для терминала и fish — при смене темы править только его).
   #
   # Что делает: печатает OSC-последовательности — терминал (ghostty
@@ -173,12 +173,12 @@ in
   #   set -g fish_color_command magenta   # свой цвет для команд
   #
   # Проверка палитры: printf '\e]4;9;?\a' — терминал ответит цветом слота 9
-  # (должен вернуть ea6962 — красный material).
+  # (должен вернуть fabd2f — жёлтый акцент).
   # ----------------------------------------------------------------------
   programs.fish.functions.theme_gruvbox = {
-    # --- цвета из modules/home/theme/gruvbox-material-hard.nix (единый источник) ---
+    # --- цвета из modules/home/theme/gruvbox-dark.nix (единый источник) ---
     # База: фон/текст подставляются из файла темы; акцент темы — жёлтый
-    # #d8a657 (слоты 3/11).
+    # #fabd2f (слоты 3/11).
     body =
       "set -l bg ${osc theme.background}\n"
       + "set -l fg ${osc theme.foreground}\n"

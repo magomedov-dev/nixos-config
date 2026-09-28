@@ -16,13 +16,13 @@
 #   https://yazi-rs.github.io/docs/configuration/theme
 #   https://yazi-rs.github.io/docs/configuration/keymap
 #
-# Тема — зеркало Gruvbox Material Hard (modules/home/theme/gruvbox-material-hard.nix),
+# Тема — зеркало Gruvbox Dark (modules/home/theme/gruvbox-dark.nix),
 # собрана из theme-атрибутов файла (править цвета — только там).
 { ... }:
 
 let
   # Единая тема (см. файл — править цвета только там):
-  theme = import ../theme/gruvbox-material-hard.nix;
+  theme = import ../theme/gruvbox-dark.nix;
 in
 {
   programs.yazi = {
