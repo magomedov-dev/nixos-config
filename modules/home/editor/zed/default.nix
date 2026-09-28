@@ -19,9 +19,9 @@ in
 
     userSettings = {
       theme = {
-        # Тема объявлена в ./themes.nix (зеркало modules/home/theme/gruvbox-dark.nix).
-        dark = "Gruvbox Dark";
-        light = "Gruvbox Dark";
+        # Тема объявлена в ./themes.nix (зеркало modules/home/theme/gruvbox-material-hard.nix).
+        dark = "Gruvbox Material Hard";
+        light = "Gruvbox Material Hard";
         mode = "system";
       };
       icon_theme = "Material Icon Theme";

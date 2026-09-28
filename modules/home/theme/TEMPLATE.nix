@@ -6,7 +6,7 @@
 #
 # Как завести новую тему:
 #   1. Скопируйте этот файл: cp TEMPLATE.nix <имя-темы>.nix (например
-#      gruvbox-dark.nix) и заполните цвета вместо плейсхолдеров.
+#      gruvbox-material-hard.nix) и заполните цвета вместо плейсхолдеров.
 #   2. Переключите тему у потребителей — они берут файл из ОДНОЙ переменной:
 #      - modules/home/terminal/ghostty.nix   (палитра ghostty через
 #        programs.ghostty.themes + OSC-зеркало)
@@ -15,14 +15,14 @@
 #      - modules/home/terminal/yazi.nix      (programs.yazi.theme)
 #      - modules/home/editor/neovim.nix      (colorschemes.* — имя схемы
 #        nixvim подбирается отдельно, см. комментарий там)
-#      - modules/home/editor/zed/themes.nix  (полная Zed-тема; собирается
-#        из этого attrset в том же файле)
+#      - modules/home/editor/zed/themes.nix  (полная Zed-тема; builder
+#        themeZed в том же файле собирает её из этого attrset)
 #   3. Проверки: nixfmt, nix-instantiate --parse, eval — как у модулей.
 #
 # Соглашения:
 #   - Все цвета — строки "#rrggbb" (нижний регистр, без альфы).
-#   - Значения ниже — плейсхолдеры: копия Gruvbox Dark (morhetz/gruvbox).
-#     Замените их на свою палитру.
+#   - Значения ниже — плейсхолдеры: копия материалов dark/hard темы
+#     gruvbox-material. Замените их на свою палитру.
 #
 # Слоты (единые для всех потребителей):
 #   База:
@@ -40,47 +40,47 @@
 #   Допы (используются, если потребитель умеет):
 #     softBackground              — приподнятые поверхности (панели, status)
 #     border / borderDim          — рамки активные / приглушённые
-#     orange / purple             — 9-й и 5-й цвета для подсветки UI
+#     orange / purple             — 9-й и 5-й «material»-цвета для подсветки
 #     blueDim                     — приглушённый синий (ссылки, вторичный)
 # ============================================================================
 {
   # --- База ---
-  background = "#282828";
-  foreground = "#ebdbb2";
-  cursorColor = "#ebdbb2";
-  cursorText = "#282828";
-  selectionBackground = "#665c54";
-  selectionForeground = "#ebdbb2";
+  background = "#1d2021";
+  foreground = "#d4be98";
+  cursorColor = "#d4be98";
+  cursorText = "#1d2021";
+  selectionBackground = "#32302f";
+  selectionForeground = "#d4be98";
 
   # --- Акцент ---
-  accent = "#fabd2f"; # плейсхолдер: жёлтый gruvbox
-  accentText = "#282828"; # текст на фоне accent (обычно = background)
+  accent = "#d8a657"; # плейсхолдер: жёлтый material
+  accentText = "#1d2021"; # текст на фоне accent (обычно = background)
 
   # --- ANSI 0–7 (normal) ---
-  black = "#282828";
-  red = "#cc241d";
-  green = "#98971a";
-  yellow = "#d79921";
-  blue = "#458588";
-  magenta = "#b16286";
-  cyan = "#689d6a";
-  white = "#a89984";
+  black = "#504945";
+  red = "#ea6962";
+  green = "#a9b665";
+  yellow = "#d8a657";
+  blue = "#7daea3";
+  magenta = "#d3869b";
+  cyan = "#89b482";
+  white = "#d4be98";
 
   # --- ANSI 8–15 (bright) ---
-  brightBlack = "#928374";
-  brightRed = "#fb4934";
-  brightGreen = "#b8bb26";
-  brightYellow = "#fabd2f";
-  brightBlue = "#83a598";
+  brightBlack = "#7c6f64";
+  brightRed = "#ea6962";
+  brightGreen = "#a9b665";
+  brightYellow = "#d8a657";
+  brightBlue = "#7daea3";
   brightMagenta = "#d3869b";
-  brightCyan = "#8ec07c";
-  brightWhite = "#ebdbb2";
+  brightCyan = "#89b482";
+  brightWhite = "#d4be98";
 
   # --- Допы ---
-  softBackground = "#3c3836"; # приподнятые поверхности (bg1)
-  border = "#665c54"; # активные рамки (bg3)
-  borderDim = "#504945"; # приглушённые рамки (bg2)
-  orange = "#fe8019"; # оранжевый (9-й цвет)
-  purple = "#d3869b"; # пурпурный (5-й цвет)
-  blueDim = "#458588"; # приглушённый синий (secondary)
+  softBackground = "#282828"; # приподнятые поверхности (bg1)
+  border = "#504945"; # активные рамки (bg5)
+  borderDim = "#3c3836"; # приглушённые рамки (bg3)
+  orange = "#e78a4e"; # «material»-оранжевый (9-й цвет)
+  purple = "#d3869b"; # «material»-пурпурный (5-й цвет)
+  blueDim = "#45707a"; # приглушённый синий (light-палитра blue)
 }
