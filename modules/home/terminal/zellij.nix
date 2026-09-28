@@ -1,32 +1,37 @@
 # Zellij terminal multiplexer (started manually with `zellij`).
 #
-# Тема — зеркало Anthropic Dark (modules/home/theme/anthropic-dark.nix):
-# тёплый тёмный фон, акцент #d97757, те же ANSI-цвета, что в ghostty/fish.
+# Тема — зеркало Gruvbox Material Hard (modules/home/theme/gruvbox-material-hard.nix):
+# те же ANSI-цвета, что в ghostty/fish/yazi. Ключ orange в zellij — девятый
+# цвет (акцентные элементы UI), берётся из material-палитры темы.
 { ... }:
 
+let
+  # Единая тема (см. файл — править цвета только там):
+  theme = import ../theme/gruvbox-material-hard.nix;
+in
 {
   programs.zellij = {
     enable = true;
 
     settings = {
-      theme = "anthropic-dark";
+      theme = "gruvbox-material-hard";
       default_mode = "locked";
       copy_command = "wl-copy"; # Wayland clipboard
     };
 
     themes = {
-      anthropic-dark = {
-        fg = "#e8e6e3";
-        bg = "#1f1e1d";
-        black = "#2b2926";
-        red = "#cc7b6a";
-        green = "#8aa672";
-        yellow = "#d6a35c";
-        blue = "#7d9bb8";
-        magenta = "#c58ec3";
-        cyan = "#82aeab";
-        white = "#b8b4b0";
-        orange = "#d97757"; # акцент — терракота Claude
+      gruvbox-material-hard = {
+        fg = theme.foreground;
+        bg = theme.background;
+        black = theme.black;
+        red = theme.red;
+        green = theme.green;
+        yellow = theme.yellow;
+        blue = theme.blue;
+        magenta = theme.magenta;
+        cyan = theme.cyan;
+        white = theme.white;
+        orange = theme.orange; # 9-й material-цвет — акцент zellij
       };
     };
   };

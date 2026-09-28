@@ -1,8 +1,8 @@
 # Терминал Ghostty — максимально полный закомментированный конфиг.
 #
-# Тема: "Anthropic Dark" (кастомная, файл генерируется ниже из
-# modules/home/theme/anthropic-dark.nix — единый источник цветов для
-# терминала и fish).
+# Тема: "GruvboxMaterialHard" (кастомная, файл генерируется ниже из
+# modules/home/theme/gruvbox-material-hard.nix — единый источник цветов
+# для терминала, fish, zellij, yazi, nixvim и zed).
 # Полный справочник опций: https://ghostty.org/docs/config/reference
 # Здесь собраны ВСЕ опции, актуальные для Linux/GTK (v1.3.1); macOS-only
 # собраны отдельным блоком в конце. Раскомментируйте то, что нужно.
@@ -20,23 +20,37 @@
 
 let
   # Единая тема (см. файл — править цвета только там):
-  theme = import ../theme/anthropic-dark.nix;
+  theme = import ../theme/gruvbox-material-hard.nix;
   ansi = with theme; [
-    black red green yellow blue magenta cyan white
-    brightBlack brightRed brightGreen brightYellow brightBlue brightMagenta brightCyan brightWhite
+    black
+    red
+    green
+    yellow
+    blue
+    magenta
+    cyan
+    white
+    brightBlack
+    brightRed
+    brightGreen
+    brightYellow
+    brightBlue
+    brightMagenta
+    brightCyan
+    brightWhite
   ];
   # Название темы (файл генерируется ниже через programs.ghostty.themes)
-  themeName = "AnthropicDark";
+  themeName = "GruvboxMaterialHard";
 in
 {
-  # Кастомная тема: HM пишет её в ~/.config/ghostty/themes/AnthropicDark,
-  # а `theme = "AnthropicDark"` ниже подключает. Хотите встроенную тему —
+  # Кастомная тема: HM пишет её в ~/.config/ghostty/themes/GruvboxMaterialHard,
+  # а `theme = "GruvboxMaterialHard"` ниже подключает. Хотите встроенную тему —
   # замените на имя из `ghostty +list-themes`.
   programs.ghostty.themes.${themeName} = {
     palette = lib.imap1 (i: c: "${toString (i - 1)}=${c}") ansi;
     background = lib.removePrefix "#" theme.background;
     foreground = lib.removePrefix "#" theme.foreground;
-    cursor-color = lib.removePrefix "#" theme.cursorColor; # акцент — терракот
+    cursor-color = lib.removePrefix "#" theme.cursorColor;
     cursor-text = lib.removePrefix "#" theme.cursorText;
     selection-background = lib.removePrefix "#" theme.selectionBackground;
     selection-foreground = lib.removePrefix "#" theme.selectionForeground;
@@ -45,7 +59,13 @@ in
   programs.ghostty = {
     enable = true;
     package = pkgs.ghostty;
-    clearDefaultKeybinds = true;
+    # Стоковые бинды ghostty: clearDefaultKeybinds = false (HM-дефолт) —
+    # ключ `keybind` в settings не пишется, работают все дефолты
+    # (`ghostty +list-keybinds`; список действий: `ghostty +list-actions`).
+    # Свои бинды добавлять здесь: settings.keybind = [ "...=..." ] — каждый
+    # элемент ДОБАВЛЯЕТСЯ к дефолтам (переопределение: тот же триггер,
+    # другое действие; сброс дефолта: действие пустое). Полный сброс —
+    # clearDefaultKeybinds = true + свой полный набор.
     enableFishIntegration = true;
 
     settings = {
@@ -53,7 +73,8 @@ in
       # Тема / цвета
       # ==================================================================
       # Название темы: файл из ~/.config/ghostty/themes/ (наш кастом —
-      # "AnthropicDark", генерируется из modules/home/theme/anthropic-dark.nix)
+      # "GruvboxMaterialHard", генерируется из
+      # modules/home/theme/gruvbox-material-hard.nix)
       # или встроенная из `ghostty +list-themes` (или путь к файлу, или
       # "light:Имя,dark:Имя" для светлой/тёмной темы системы).
       # Цвета background/foreground/palette ниже перекрывают тему —
@@ -61,18 +82,18 @@ in
       theme = themeName;
 
       # Цвета, заданные ниже, перекрывают тему. Формат: hex (#RRGGBB или
-      # RRGGBB) или именованный X11-цвет. Эталонные Anthropic Dark
-      # (modules/home/theme/anthropic-dark.nix):
-      # background = "#1f1e1d";
-      # foreground = "#e8e6e3";
+      # RRGGBB) или именованный X11-цвет. Эталонные Gruvbox Material Hard
+      # (modules/home/theme/gruvbox-material-hard.nix):
+      # background = "#1d2021";
+      # foreground = "#d4be98";
 
       # Палитра на 256 цветов, формат "N=ЦВЕТ" (обычно хватает 0–15,
-      # остальные генерируются из базовых 16). Эталонные Anthropic Dark:
+      # остальные генерируются из базовых 16). Эталонные Gruvbox Material Hard:
       # palette = [
-      #   "0=#2b2926"  "1=#cc7b6a"  "2=#8aa672"  "3=#d6a35c"
-      #   "4=#7d9bb8"  "5=#c58ec3"  "6=#82aeab"  "7=#b8b4b0"
-      #   "8=#6e6a66"  "9=#d97757"  "10=#a4c48c" "11=#e8b978"
-      #   "12=#96b8d6" "13=#d8a8d6" "14=#9cc8c4" "15=#e8e6e3"
+      #   "0=#504945"  "1=#ea6962"  "2=#a9b665"  "3=#d8a657"
+      #   "4=#7daea3"  "5=#d3869b"  "6=#89b482"  "7=#d4be98"
+      #   "8=#7c6f64"  "9=#ea6962"  "10=#a9b665" "11=#d8a657"
+      #   "12=#7daea3" "13=#d3869b" "14=#89b482" "15=#d4be98"
       # ];
       # Генерировать индексы 16–255 из базовых 16 (по умолчанию false —
       # legacy-программы рассчитывают на стандартную палитру xterm):
@@ -81,9 +102,9 @@ in
       # palette-harmonious = true;
 
       # Цвета выделения. Без них — инверсия фона/текста. Спец-значения:
-      # "cell-foreground", "cell-background". Эталонные Anthropic Dark:
-      # selection-foreground = "#e8e6e3";
-      # selection-background = "#3d322c";
+      # "cell-foreground", "cell-background". Эталонные Gruvbox Material Hard:
+      # selection-foreground = "#d4be98";
+      # selection-background = "#3c3836";
       # Очищать выделение при наборе текста (по умолчанию true):
       # selection-clear-on-typing = true;
       # Очищать выделение после копирования (по умолчанию false):
@@ -92,10 +113,10 @@ in
       # selection-word-chars = " \t'\"│`|:;,()[]{}<>$";
 
       # Курсор: цвет (или "cell-foreground"/"cell-background"), прозрачность
-      # 0..1, стиль и мигание. Эталонные Anthropic Dark (курсор — акцент):
-      # cursor-color = "#d97757";
+      # 0..1, стиль и мигание. Эталонные Gruvbox Material Hard (курсор — fg):
+      # cursor-color = "#d4be98";
       # cursor-opacity = 1.0;
-      # cursor-text = "#1f1e1d";
+      # cursor-text = "#1d2021";
       cursor-style = "block"; # block | bar | underline | block_hollow
       # cursor-style-blink = true;      # true | false; не задано = DEC-режим 12
       # Переходить в позицию клика по промпту (нужна shell-интеграция; fish 4
@@ -106,7 +127,7 @@ in
       # search-foreground = "#1f1e1d";
       # search-background = "#d6a35c";
       # search-selected-foreground = "#1f1e1d";
-      # search-selected-background = "#d97757";
+      # search-selected-background = "#d8a657";
 
       # Минимальный контраст текст/фон по WCAG (1..21). 1 = не проверять,
       # 1.1 = защита от невидимого текста, 3+ = всегда читаемо:
@@ -560,107 +581,6 @@ in
       # quick-terminal-animation-duration = 0.2;
       # quick-terminal-space-behavior = "move"; # move|remain
 
-      # ------------------------------------------------------------------
-      # Бинды. clearDefaultKeybinds = true стирает ВСЕ дефолты, поэтому
-      # ниже — полный набор (за основу взяты дефолты ghostty 1.3.1/GTK,
-      # список всех 85 действий: `ghostty +list-actions`, все дефолты:
-      # `ghostty +list-keybinds`).
-      # ------------------------------------------------------------------
-      # Синтаксис: "МОДИФИКАТОРЫ+КЛАВИША=ДЕЙСТВИЕ:ПАРАМЕТР"
-      #   модификаторы: shift|ctrl|alt|super (алиасы: control, opt, cmd)
-      #   последовательности: ctrl+a>n=... (нажать ctrl+a, потом n)
-      #   catch_all — «любая другая клавиша» (с модификаторами или без)
-      #   физические клавиши (независимо от раскладки): KeyA, Digit1, f5...
-      # Префиксы: performable: (съесть ввод только если действие можно
-      # выполнить), unconsumed: (не съедать ввод, отправить и в программу),
-      # all: (все поверхности), global: (системный хоткей; GNOME 48+ ок).
-      # Цепочки действий: последующий "keybind = chain=ДЕЙСТВИЕ".
-      # ------------------------------------------------------------------
-      keybind = [
-        # ---- Буфер обмена (в GNOME ctrl+shift+c/v заняты DE — но ghostty
-        # всё равно получает их раньше в фокусе терминала; оставляем
-        # привычные) ----
-        "ctrl+shift+c=copy_to_clipboard:mixed" # копирование (mixed: выделение,
-        # а если его нет — текущая под курсором ссылка/title)
-        "ctrl+shift+v=paste_from_clipboard"
-        "ctrl+shift+u=paste_from_selection"   # альтернативная вставка
-        "ctrl+insert=copy_to_clipboard:mixed" # X11-классика
-        "shift+insert=paste_from_selection"   # X11-классика
-        "ctrl+shift+l=copy_url_to_clipboard"  # скопировать ссылку под курсором
-
-        # ---- Размер шрифта ----
-        "ctrl+equal=increase_font_size:1"     # ctrl++ и ctrl+=
-        "ctrl+minus=decrease_font_size:1"
-        "ctrl+zero=reset_font_size"
-
-        # ---- Скроллинг ----
-        "shift+page_up=scroll_page_up"
-        "shift+page_down=scroll_page_down"
-        "shift+home=scroll_to_top"
-        "shift+end=scroll_to_bottom"
-
-        # ---- Выделение ----
-        "ctrl+shift+a=select_all"
-        "shift+arrow_left=adjust_selection:left"  # донастроить выделение
-        "shift+arrow_right=adjust_selection:right"
-        "shift+arrow_up=adjust_selection:up"
-        "shift+arrow_down=adjust_selection:down"
-
-        # ---- Окна / табы ----
-        "ctrl+shift+n=new_window"
-        "ctrl+shift+t=new_tab"
-        "ctrl+shift+w=close_tab:this"
-        "ctrl+shift+q=close_window"          # дефолт quit — опасно, заменил
-        "alt+digit_1=goto_tab:1"             # alt+1..9 — переход по табам
-        "alt+digit_2=goto_tab:2"
-        "alt+digit_3=goto_tab:3"
-        "alt+digit_4=goto_tab:4"
-        "alt+digit_5=goto_tab:5"
-        "alt+digit_6=goto_tab:6"
-        "alt+digit_7=goto_tab:7"
-        "alt+digit_8=goto_tab:8"
-        "alt+digit_9=last_tab"
-        "ctrl+page_up=previous_tab"
-        "ctrl+page_down=next_tab"
-        "ctrl+shift+tab=previous_tab"
-        "ctrl+tab=next_tab"
-
-        # ---- Сплиты (делим экран) ----
-        "ctrl+shift+o=new_split:right"       # вертикальный сплит
-        "ctrl+shift+e=new_split:down"        # горизонтальный сплит
-        "ctrl+alt+arrow_left=goto_split:left"
-        "ctrl+alt+arrow_right=goto_split:right"
-        "ctrl+alt+arrow_up=goto_split:up"
-        "ctrl+alt+arrow_down=goto_split:down"
-        "super+ctrl+arrow_left=resize_split:left,10"  # resize — но если super
-        "super+ctrl+arrow_right=resize_split:right,10" # занят DE, см. ниже
-        "super+ctrl+arrow_up=resize_split:up,10"
-        "super+ctrl+arrow_down=resize_split:down,10"
-        "ctrl+shift+enter=toggle_split_zoom" # развернуть сплит на всё окно
-
-        # ---- Промпты и поиск (нужна shell-интеграция) ----
-        "ctrl+shift+page_up=jump_to_prompt:-1"   # к предыдущему промпту
-        "ctrl+shift+page_down=jump_to_prompt:1"  # к следующему
-        "ctrl+shift+f=start_search"
-        "escape=end_search"                  # выйти из поиска
-
-        # ---- Прочее ----
-        "ctrl+shift+j=write_screen_file:paste,plain"  # весь экран → файл
-        "ctrl+shift+k=write_scrollback_file:paste,plain" # скроллбэк → файл
-        "ctrl+shift+comma=reload_config"
-        "ctrl+shift+period=toggle_command_palette"
-        "ctrl+shift+i=inspector:toggle"      # терминальный инспектор
-        "shift+escape=toggle_readonly"       # заморозить вывод
-      ];
-      # Примечания:
-      #  - quick terminal (выпадающий терминал): раскомментируйте
-      #    "ctrl+grave=toggle_quick_terminal" (ctrl+`)
-      #  - «выйти из последовательности»: end_key_sequence
-      #  - undo закрытия таба: "ctrl+shift+u=undo" (но u занят paste выше)
-      #  - глобальный хоткей: "global:ctrl+grave=toggle_quick_terminal"
-      #  - цепочка: "ctrl+shift+n=new_window" + "chain=goto_split:left"
-      # Переназначение модификаторов (from=to): left_ctrl=right_alt и т.п.:
-      # key-remap = [ ];
     };
   };
 }
