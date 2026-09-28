@@ -5,6 +5,11 @@
 # предсобраны, при первом запуске ничего не качается.
 # Zed остаётся основным редактором — nvim для быстрых правок и SSH.
 #
+# Состав: тема gruvbox-material-hard, файловое дерево neo-tree (<leader>e),
+# telescope, LSP (nixd/ruff/ty/lua_ls) с биндами, автодополнение blink-cmp,
+# форматирование conform (ruff/nixfmt/stylua), treesitter, which-key,
+# lualine, gitsigns. Полная карта биндов — в knowledge.md.
+#
 # Документация опций: https://nix-community.github.io/nixvim/
 # Внимание: programs.neovim здесь НЕ включается (иначе будет второй nvim
 # со своим сгенерированным init и конфликт конфигурации).
@@ -24,8 +29,10 @@
 
     # Wayland-буфер для копирования из nvim (zellij-модуль использует тот
     # же wl-copy). Серверы ruff/ty/lua-language-server/nixd nixvim добавляет
-    # в PATH сам — у каждого servers.* есть свой package из nixpkgs, поэтому
-    # дублировать их здесь не нужно.
+    # в PATH сам — у каждого servers.* есть свой package из nixpkgs. Форматтеры
+    # для conform-nvim (ruff/stylua/nixfmt) тоже приходят из своих модулей:
+    # conform тянет их по имени через formatters.* (см. ниже). Здесь — только
+    # то, что не покрыто модулями.
     extraPackages = with pkgs; [
       wl-clipboard
     ];
@@ -87,6 +94,33 @@
       #   lua_ls — Lua (в т.ч. для правок nvim-конфигов).
       lsp = {
         enable = true;
+
+        # ----------------------------------------------------------------
+        # Бинды LSP: регистрируются на LspAttach (сработают для любого
+        # сервера — nixd, ruff, ty, lua_ls). Дефолтов у nixvim НЕТ — без
+        # этого блока единственный способ дотянуться до LSP — :lua-команды.
+        # ----------------------------------------------------------------
+        keymaps = {
+          lspBuf = {
+            gd = "definition"; # переход к определению
+            gD = "declaration";
+            gr = "references"; # все использования (quickfix)
+            gi = "implementation";
+            gt = "type_definition";
+            K = "hover"; # документация под курсором
+            # code action — быстрые фиксы (ruff: Autofix/Organize imports)
+            "<leader>ca" = "code_action";
+            # rename символа во всех местах проекта
+            "<leader>rn" = "rename";
+          };
+          diagnostic = {
+            "[d" = "goto_prev"; # предыдущая ошибка/предупреждение
+            "]d" = "goto_next"; # следующая
+            "<leader>e" = "open_float"; # текст диагностики в плавающем окне
+            "<leader>q" = "setloclist"; # все диагностики буфера в loclist
+          };
+        };
+
         servers = {
           nixd.enable = true;
           ruff.enable = true;
@@ -98,6 +132,94 @@
       which-key.enable = true;
       lualine.enable = true;
       gitsigns.enable = true;
+
+      # ------------------------------------------------------------------
+      # Автодополнение: blink-cmp (современная замена nvim-cmp, рекомендована
+      # nixvim). Источники по умолчанию: lsp, path, snippets, buffer — их
+      # хватает. Пресет super-tab: Tab/Shift+Tab листают меню, Enter — выбор.
+      # ------------------------------------------------------------------
+      blink-cmp = {
+        enable = true;
+        settings = {
+          keymap.preset = "super-tab";
+          completion.documentation.auto_show = true; # доку — сразу в меню
+          signature.enabled = true; # сигнатура функции во время ввода аргументов
+        };
+      };
+
+      # ------------------------------------------------------------------
+      # Файловое дерево: neo-tree. Сайдбар слева со структурой открытой
+      # директории (+ источники buffers/git_status). Открытие по <leader>e
+      # (toggle) и <leader>o (фокус на дерево, без смены корня). reveal —
+      # подсветить текущий файл в дереве. Корень дерева = cwd nvim.
+      # ------------------------------------------------------------------
+      neo-tree = {
+        enable = true;
+        settings = {
+          close_if_last_window = true; # дерево не держит сессию без файлов
+          window = {
+            width = 30;
+            mappings = {
+              "<cr>" = "open"; # Enter/стрелки — как в файловых менеджерах
+              "<2-LeftMouse>" = "open";
+            };
+          };
+          filesystem = {
+            follow_current_file = {
+              enabled = true; # дерево следует за открытым файлом
+              leave_dirs_open = true;
+            };
+            use_libuv_file_watcher = true; # авто-refresh при изменениях на диске
+          };
+        };
+      };
+
+      # ------------------------------------------------------------------
+      # Форматирование: conform-nvim. ruff — форматтер Python (тот же бинарь
+      # из servers.ruff.package), nixfmt — Nix (из cli/dev-tools.nix).
+      # lsp_fallback = true: если форматтера под filetype нет, пробует
+      # LSP-форматирование сервера.
+      # ------------------------------------------------------------------
+      conform-nvim = {
+        enable = true;
+        settings = {
+          formatters_by_ft = {
+            python = [ "ruff" ];
+            nix = [ "nixfmt" ];
+            lua = [ "stylua" ];
+          };
+          # ruff/stylua/nixfmt быстрые — формат при сохранении безопасен;
+          # lsp_fallback покрывает файлы без своего форматтера.
+          format_on_save = {
+            timeout_ms = 500;
+            lsp_fallback = true;
+          };
+        };
+      };
     };
+
+    # ----------------------------------------------------------------------
+    # Глобальные бинды (вНЕ plugins — это опция верхнего уровня nixvim).
+    # neo-tree: <leader>e — показать/скрыть панель структуры каталога,
+    # <leader>o — фокус на дерево (источники: файлы/буферы/git-статус).
+    # ----------------------------------------------------------------------
+    keymaps = [
+      {
+        key = "<leader>e";
+        action = "<CMD>Neotree toggle<CR>";
+        options.desc = "Toggle file tree";
+      }
+      {
+        key = "<leader>o";
+        action = "<CMD>Neotree focus<CR>";
+        options.desc = "Focus file tree";
+      }
+      # Форматировать текущий буфер вручную (conform)
+      {
+        key = "<leader>mp";
+        action = "<CMD>lua require('conform').format({ async = true, lsp_fallback = true })<CR>";
+        options.desc = "Format buffer (conform)";
+      }
+    ];
   };
 }
