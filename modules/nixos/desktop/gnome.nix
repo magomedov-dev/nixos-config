@@ -13,8 +13,11 @@
 { pkgs, ... }:
 
 {
-  # Wayland-only: X-сервер не нужен; X11-приложения работают через xwayland.
+  # Wayland-only: X-сервер и Xwayland выключены — X11-приложений в системе
+  # нет, а Electron-приложения (Chrome, Telegram, VS Code и т.п.) принудительно
+  # работают на Wayland через NIXOS_OZONE_WL (см. ниже).
   services.xserver.enable = false;
+  programs.xwayland.enable = false;
 
   # Экран входа и сама сессия рабочего стола.
   services.displayManager.gdm.enable = true;
@@ -33,8 +36,14 @@
   # DLNA/UPnP-сервер (раздача медиа на ТВ) из core-shell — не нужен, отключаем.
   services.gnome.rygel.enable = false;
 
+  # Strict Wayland-only: Electron/Chromium-приложения (Chrome, Telegram,
+  # VS Code…) проверяют эту переменную и включают свой Ozone/Wayland-бэкенд
+  # вместо запуска через Xwayland. С Xwayland выключенным это не опция, а
+  # необходимость — иначе X11-only Electron-приложения просто не запустятся.
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
   # X11-приложения поверх Wayland.
-  programs.xwayland.enable = true;
+  # programs.xwayland.enable = true; — выключено намеренно (см. шапку).
 
   # Приложения из дефолтного набора GNOME, которые нам не нужны.
   environment.gnome.excludePackages = with pkgs; [

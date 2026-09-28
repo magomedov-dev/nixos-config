@@ -19,6 +19,10 @@
     pciutils # lspci
     usbutils # lsusb
     inxi # сводка по железу
+
+    # Telegram Desktop — нативный Qt/Wayland-клиент (не Electron): работает
+    # на Wayland из коробки, никаких ozone-флагов не требуется.
+    telegram-desktop
   ];
 
   # EDITOR/VISUAL = nvim для всей системы. Перекрывает mkDefault "nano"
