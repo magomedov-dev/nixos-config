@@ -2,6 +2,7 @@
 #
 # Слои:
 #   org/gnome/shell                    — Обзор: закреплённые и сетка приложений;
+#   org/gnome/desktop/app-folders      — папки в сетке приложений (Office и т.п.);
 #   org/gnome/desktop/interface        — внешний вид и формат времени;
 #   org/gnome/desktop/wm/preferences   — оконный менеджер (кнопки заголовка);
 #   org/gnome/mutter                   — поведение композитора;
@@ -58,6 +59,7 @@ in
         "google-chrome.desktop"
         "org.telegram.desktop.desktop"
         "AmneziaVPN.desktop"
+        "obsidian.desktop"
         "org.gnome.Nautilus.desktop"
       ];
 
@@ -75,17 +77,73 @@ in
       # и здесь (`dconf read /org/gnome/shell/app-picker-layout`).
       app-picker-layout = [
         (lib.hm.gvariant.mkArray pairType [
-          (folder "System" 0)
-          (folder "Utilities" 1)
-          (folder "bcc52181-191e-4c30-a6a6-28980f4dcded" 2)
-          (folder "c2970445-7a5b-4972-b1b4-5b0766a90ccd" 3)
-          (folder "org.gnome.Settings.desktop" 4)
-          (folder "org.gnome.Calendar.desktop" 5)
-          (folder "org.gnome.clocks.desktop" 6)
-          (folder "org.gnome.TextEditor.desktop" 7)
-          (folder "org.gnome.Calculator.desktop" 8)
-          (folder "nixos-manual.desktop" 9)
+          (folder "org.gnome.Settings.desktop" 0)
+          (folder "org.gnome.Calendar.desktop" 1)
+          (folder "org.gnome.clocks.desktop" 2)
+          (folder "org.gnome.TextEditor.desktop" 3)
+          (folder "nixos-manual.desktop" 4)
+          (folder "org.gnome.Calculator.desktop" 5)
+          (folder "bcc52181-191e-4c30-a6a6-28980f4dcded" 6) # Settings
+          (folder "c2970445-7a5b-4972-b1b4-5b0766a90ccd" 7) # Tools
+          (folder "Utilities" 8)
+          (folder "System" 9)
+          (folder "8ee19922-fbae-422b-b2fe-6a24aa3ded09" 10) # Office
         ])
+      ];
+    };
+
+    # Папки в сетке приложений (Обзор → Программы).
+    # folder-children — полный список папок: дефолтные System/Utilities/YaST/
+    # Pardus плюс созданные в UI (по UUID). Содержимое созданных вручную папок
+    # GNOME хранит здесь же: apps — .desktop-имена, name — заголовок.
+    # Внимание: .desktop-имена LibreOffice в nixpkgs — без префикса
+    # (startcenter.desktop, writer.desktop…), а не libreoffice-*.desktop.
+    # UI-правки перезаписывают эти ключи — после перестроения папок обновлять
+    # снапшот (`dconf dump /org/gnome/desktop/app-folders/`).
+    "org/gnome/desktop/app-folders".folder-children = [
+      "System"
+      "Utilities"
+      "YaST"
+      "Pardus"
+      "c2970445-7a5b-4972-b1b4-5b0766a90ccd" # Tools
+      "bcc52181-191e-4c30-a6a6-28980f4dcded" # Settings
+      "8ee19922-fbae-422b-b2fe-6a24aa3ded09" # Office
+    ];
+
+    "org/gnome/desktop/app-folders/folders/c2970445-7a5b-4972-b1b4-5b0766a90ccd" = {
+      name = "Tools";
+      translate = false;
+      apps = [
+        "vim.desktop"
+        "nvim.desktop"
+        "htop.desktop"
+        "btop.desktop"
+        "yazi.desktop"
+      ];
+    };
+
+    "org/gnome/desktop/app-folders/folders/bcc52181-191e-4c30-a6a6-28980f4dcded" = {
+      name = "Settings";
+      translate = false;
+      apps = [
+        "org.gnome.Extensions.desktop"
+        "com.mattjakeman.ExtensionManager.desktop"
+        "org.gnome.tweaks.desktop"
+      ];
+    };
+
+    # Офисные приложения LibreOffice (по порядку, как легло из UI).
+    "org/gnome/desktop/app-folders/folders/8ee19922-fbae-422b-b2fe-6a24aa3ded09" = {
+      name = "Office";
+      translate = false;
+      apps = [
+        "base.desktop"
+        "startcenter.desktop"
+        "draw.desktop"
+        "calc.desktop"
+        "impress.desktop"
+        "math.desktop"
+        "writer.desktop"
       ];
     };
 

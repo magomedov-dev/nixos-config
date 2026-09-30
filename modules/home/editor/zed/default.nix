@@ -15,6 +15,7 @@ in
       "toml"
       "yaml"
       "python"
+      "sql"
     ];
 
     userSettings = {
