@@ -8,14 +8,15 @@
   imports = [
     ./browsers/google-chrome/default.nix
     ./browsers/zen-browser/default.nix
+    ./terminal/default.nix
+    ./cli/media-tools.nix
     ./cli/core-tools.nix
     ./cli/dev-tools.nix
-    ./cli/media-tools.nix
-    ./desktop/gnome
+    ./cli/ai-agents.nix
     ./editor/default.nix
-    ./git.nix
     ./shell/default.nix
-    ./terminal/default.nix
+    ./desktop/gnome
+    ./git.nix
     ./xdg.nix
   ];
 }

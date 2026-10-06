@@ -1,31 +1,13 @@
 # LSP-серверы Zed (data-файл, импортируется из default.nix — НЕ модуль).
 #
-# binary.path_lookup = true — сервер ищется в PATH (пакеты ставит
-# cli/dev-tools.nix). ruff попутно организует импорты и чинит все файлы.
+# Остался nixd: initialization_options.formatting.command = nixfmt —
+# так сервер отдаёт форматирование в nixfmt (nixfmt ставит cli/dev-tools.nix).
+# Настройки ruff/ty и binary.path_lookup убраны — действуют дефолты Zed.
 # Rust/C/C++ серверы убраны вместе с языковыми блоками в languages.nix.
 {
   lsp = {
 
-    ruff = {
-      binary = {
-        path_lookup = true;
-      };
-      settings = {
-        organizeImports = true;
-        fixAll = true;
-      };
-    };
-
-    ty = {
-      binary = {
-        path_lookup = true;
-      };
-    };
-
     nixd = {
-      binary = {
-        path_lookup = true;
-      };
       initialization_options = {
         formatting = {
           command = [ "nixfmt" ];

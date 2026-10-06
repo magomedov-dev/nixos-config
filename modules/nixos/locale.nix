@@ -11,7 +11,8 @@
 #   - dconf org/gnome/desktop/input-sources — вот это и есть живая раскладка
 #     Wayland-сессии, лежит в modules/home/desktop/gnome/keyboard.nix.
 # Менять раскладку нужно в home-модуле; здесь — только чтоб система в целом
-# знала про us/ru.
+# знала про us/ru. Порядок grp-опционов держим таким же, как в keyboard.nix:
+# на Wayland первый из них читает mutter (см. шапку keyboard.nix).
 { ... }:
 
 {
@@ -32,7 +33,7 @@
 
   services.xserver.xkb = {
     layout = "us,ru";
-    options = "grp:alt_shift_toggle";
+    options = "grp:caps_toggle,grp:alt_shift_toggle";
   };
 
   # Консоль (TTY) остаётся us: useXkbConfig не включён, так что xkb-раскладку

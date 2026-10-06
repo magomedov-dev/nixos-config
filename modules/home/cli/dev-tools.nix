@@ -8,7 +8,8 @@
 #
 # Что убрано и почему: rustup/clang-tools — тулчейны ставятся проектами
 # через devenv/flake-devshell, держать их глобально = дублирование;
-# opencode/bitwarden-cli — вынесены из постоянного набора.
+# opencode переехал в cli/ai-agents.nix (там же claude-code/freebuff/pi
+# из flake-входа llm-agents), bitwarden-cli вынесен из постоянного набора.
 { pkgs, ... }:
 
 {

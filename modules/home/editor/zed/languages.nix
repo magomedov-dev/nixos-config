@@ -1,25 +1,14 @@
 # Настройки языков Zed (data-файл, импортируется из default.nix — НЕ модуль).
 #
-# Python: форматтер ruff, серверы ruff + ty (пакеты из cli/dev-tools.nix,
-# Zed находит их в PATH).
-# Nix: форматтер nixfmt, сервер nixd (nil явно исключён — nixd основной).
-# Rust и C/C++ убраны: тулчейны в системе не держим, добавляются точечно
-# при необходимости (плюс блоки Rust/C/C++ в lsp.nix).
+# Осталась только привязка LSP-серверов; форматтеры (ruff/nixfmt) и путь к
+# бинарникам (binary.path_lookup) здесь больше не прописаны — действуют
+# настройки Zed по умолчанию, пакеты ставит cli/dev-tools.nix.
+# Python: серверы ruff + ty; Nix: сервер nixd (nil явно исключён —
+# nixd основной), его форматтер nixfmt задан в lsp.nix.
 {
   languages = {
 
     Python = {
-      format_on_save = "on";
-      formatter = {
-        external = {
-          command = "ruff";
-          arguments = [
-            "format"
-            "--stdin-filename"
-            "{buffer_path}"
-          ];
-        };
-      };
       language_servers = [
         "ruff"
         "ty"
@@ -27,12 +16,6 @@
     };
 
     Nix = {
-      format_on_save = "on";
-      formatter = {
-        external = {
-          command = "nixfmt";
-        };
-      };
       language_servers = [
         "nixd"
         "!nil"

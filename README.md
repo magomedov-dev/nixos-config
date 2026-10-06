@@ -1,13 +1,14 @@
 # nixos-config
 
-Декларативная конфигурация NixOS для ноутбука **HP 15s-eq2135ur** (хост `lucienne`, пользователь `magomedov`): flake + home-manager, рабочий стол GNOME на Wayland (strict, без Xwayland).
+Декларативная конфигурация NixOS для ноутбука **HP 15s-eq2135ur** (хост `lucienne`, пользователь `magomedov`): flake + home-manager, рабочий стол GNOME (strict Wayland-only).
 
 ## Стек
 
 - **NixOS 26.05** + flake + home-manager (release-26.05, `useGlobalPkgs`)
-- **GNOME 50** Wayland-only: GDM, без X-сервера и Xwayland; Electron-приложения форсируются на Wayland через `NIXOS_OZONE_WL=1`
+- **GNOME 50** Wayland-only: GDM, X11-сессии нет (`services.xserver.enable = false`, `programs.xwayland.enable = false`); Electron-приложения форсируются на Wayland через `NIXOS_OZONE_WL=1`
 - **Редакторы**: Zed (основной) + Neovim через nixvim (он же системный `EDITOR`)
 - **Терминал**: Ghostty + fish + zellij + yazi
+- **AI-агенты**: claude-code, opencode, pi, freebuff — вход `llm-agents` (numtide), версии двигает `nix flake update`
 - **Браузер**: Zen (день-то-день) + Google Chrome (Google-сервисы)
 - **Единая тема** [gruvbox-material-hard](modules/home/theme/) для терминала, шелла, файл-менеджера и редакторов
 
@@ -16,8 +17,7 @@
 ```
 flake.nix                 — входная точка: inputs и nixosConfigurations.lucienne
 hosts/lucienne/           — хост-специфика: hostname, учётка, железо
-modules/nixos/            — системные модули (boot, сеть, аудио, GNOME, docker, ...)
-modules/home/             — пользовательское окружение (fish, терминалы, редакторы, GNOME dconf)
+modules/nixos/            — системные модули (boot, сеть, аудио, GNOME, docker, ...)modules/home/            — пользовательское окружение (fish, терминалы, редакторы, AI-агенты, GNOME dconf)
 modules/home/theme/       — файлы тем (gruvbox-material-hard + шаблон для новых)
 users/magomedov/          — пользователь: home, git-идентичность, аватар
 pkgs/                     — локальные пакеты (rebuild-switch)
@@ -39,6 +39,9 @@ nix build .#nixosConfigurations.lucienne.config.system.build.toplevel
 # Обновить lock-файл + switch (локальная команда)
 rebuild
 
+# Обновить только AI-агенты (вход llm-agents)
+nix flake update llm-agents && sudo nixos-rebuild switch --flake .#lucienne
+
 # Собрать локальный пакет
 nix build .#<имя>
 ```
@@ -56,5 +59,7 @@ sudo nixos-rebuild switch --flake /путь/к/repo#lucienne
 - **Безопасность**: sudo только для wheel (`execWheelOnly`), NOPASSWD только на `nixos-rebuild`; SSH-агент — gcr-ssh-agent (GNOME), gpg-agent — только подпись коммитов
 - **Сеть**: NetworkManager + iwd-бэкенд, файрвол включён, ничего не открыто (sshd не включён)
 - **GNOME**: дефолтные приложения урезаны через `environment.gnome.excludePackages`, а не отключением core-apps — системные хуки (порталы и т.п.) остаются целыми
+- **Раскладка**: Alt+Shift (шорткат GNOME, попап-переключатель) и Caps Lock (XKB, напрямую); состав и **порядок** `grp:`-опционов в `xkb-options` значим — mutter берёт только первый, поэтому `grp:caps_toggle` стоит первым (иначе Caps работает только вместе с Alt)
+- **AI-агенты**: вход `llm-agents` (numtide) намеренно без `nixpkgs.follows` — второе исключение после nixvim; пакеты собираются на своём nixpkgs-unstable и берутся из бинарного кэша numtide (см. [knowledge.md](knowledge.md))
 
 Подробности, нюансы и грабли 26.05 — в [knowledge.md](knowledge.md).
