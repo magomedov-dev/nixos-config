@@ -12,6 +12,7 @@ let
 in
 {
   home.packages = with agents; [
+    antigravity-cli
     claude-code
     opencode
     freebuff
