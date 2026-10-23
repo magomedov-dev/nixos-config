@@ -169,9 +169,12 @@ in
     };
 
     # Тачпад: тап вместо клика, «натуральный» скролл (как на телефоне).
+    # click-method = "fingers" — клик двумя пальцами даёт ПКМ, тремя — СКМ
+    # в любом месте сенсорной панели (вместо поиска правого нижнего угла).
     "org/gnome/desktop/peripherals/touchpad" = {
       tap-to-click = true;
       natural-scroll = true;
+      click-method = "fingers";
     };
 
     # Питание: при неактивности 15 минут — suspend и от батареи, и от сети
