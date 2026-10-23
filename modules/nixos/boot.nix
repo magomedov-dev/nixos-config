@@ -16,11 +16,17 @@
   # Очистка /tmp при каждой загрузке системы — временные файлы не засоряют NVMe SSD.
   boot.tmp.cleanOnBoot = true;
 
-  # AMD Ryzen 5 5500U: активный режим amd_pstate (EPP) — управление
-  # частотами через power-profiles-daemon. Если CPPC недоступен,
-  # ядро само откатится на acpi-cpufreq.
+  # AMD Ryzen 5 5500U: amd_pstate=active. В потребительском BIOS HP 15s
+  # CPPC заблокирован вендором, поэтому драйвер с ошибкой -19 откатывается
+  # на acpi-cpufreq (schedutil) — это штатно и работает динамично.
+  #
+  # PCIe ASPM: принудительный режим powersupersave переводит шины NVMe SSD
+  # и Wi-Fi (Realtek) в глубокие состояния сна L1/L1.2 при простое,
+  # экономя заряд аккумулятора на ноутбуке (в т.ч. во сне s2idle).
   boot.kernelParams = [
     "amd_pstate=active"
+    "pcie_aspm=force"
+    "pcie_aspm.policy=powersupersave"
     "quiet"
     "udev.log_level=3"
   ];
