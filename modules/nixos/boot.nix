@@ -19,14 +19,10 @@
   # AMD Ryzen 5 5500U: amd_pstate=active. В потребительском BIOS HP 15s
   # CPPC заблокирован вендором, поэтому драйвер с ошибкой -19 откатывается
   # на acpi-cpufreq (schedutil) — это штатно и работает динамично.
-  #
-  # PCIe ASPM: принудительный режим powersupersave переводит шины NVMe SSD
-  # и Wi-Fi (Realtek) в глубокие состояния сна L1/L1.2 при простое,
-  # экономя заряд аккумулятора на ноутбуке (в т.ч. во сне s2idle).
+  # Принудительный pcie_aspm (powersupersave) отключён: чип Wi-Fi Realtek
+  # RTL8822CE (rtw88) при сне шины PCIe теряет маяки роутера и разрывает связь.
   boot.kernelParams = [
     "amd_pstate=active"
-    "pcie_aspm=force"
-    "pcie_aspm.policy=powersupersave"
     "quiet"
     "udev.log_level=3"
   ];
