@@ -15,6 +15,14 @@
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
   hardware.enableRedistributableFirmware = true;
 
+  # Realtek RTL8822CE (Wi-Fi/BT): чип нестабилен при энергосбережении шины и глубоком
+  # сне (LPS Deep Sleep). Отключение ASPM и Deep PS для модуля rtw88 предотвращает
+  # потерю кадров маяков роутера и внезапные дисконнекты (деавторизацию).
+  boot.extraModprobeConfig = ''
+    options rtw88_pci disable_aspm=y
+    options rtw88_core disable_lps_deep=y
+  '';
+
   # Vega 7: Mesa закрывает Vulkan/OpenGL/VA-API для radeonsi.
   # enable32Bit добавляет 32-битные GL/Vulkan — нужно Steam и другому
   # 32-битному софту.

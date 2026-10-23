@@ -15,7 +15,9 @@
   networking.networkmanager = {
     enable = true;
     wifi.backend = "iwd";
-    wifi.powersave = true;
+    # powersave = false: чип Realtek RTL8822CE при включённом powersave засыпает
+    # и теряет связь с роутером (деавторизация reason: 4 / inactivity timeout).
+    wifi.powersave = false;
   };
 
   networking.wireless.iwd.enable = true;
