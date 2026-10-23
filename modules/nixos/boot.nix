@@ -13,6 +13,9 @@
   # systemd в initrd: быстрее и чище, чем скриптовый initrd.
   boot.initrd.systemd.enable = true;
 
+  # Очистка /tmp при каждой загрузке системы — временные файлы не засоряют NVMe SSD.
+  boot.tmp.cleanOnBoot = true;
+
   # AMD Ryzen 5 5500U: активный режим amd_pstate (EPP) — управление
   # частотами через power-profiles-daemon. Если CPPC недоступен,
   # ядро само откатится на acpi-cpufreq.
