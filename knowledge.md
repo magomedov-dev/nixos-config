@@ -16,7 +16,7 @@ A **NixOS system configuration** built on flake + home-manager. Host: `lucienne`
 - `users/magomedov/default.nix` — Home Manager config for the user: home basics + **per-host git identity** (magomedov-dev / magomedov.dev@proton.me) + user avatar (see `home.file.".face"` — accounts are NOT dconf-configurable, see Gotchas), mirroring upstream home/magomedov/lucienne.nix.
 - `modules/nixos/` — shared NixOS modules, one concern per file, all registered in `default.nix` imports:
   - `boot.nix` — systemd-boot (limit 10), Plymouth, `amd_pstate=active`
-  - `hardware.nix` — AMD microcode/firmware, Vega 7 graphics (+32-bit), NVMe TRIM, ZRAM (`lz4`, memoryPercent 100, priority 100) with zswap disabled (`zswap.enabled=0`; the kernel option is `zswap.enabled`, not `zswap.enable`)
+  - `hardware.nix` — AMD microcode/firmware, Vega 7 graphics (+32-bit), NVMe TRIM, ZRAM (`lz4`, memoryPercent 100, priority 100) with zswap disabled (`zswap.enabled=0`; the kernel option is `zswap.enabled`, not `zswap.enable`) and sysctl tuning (`vm.swappiness = 180`, `vm.page-cluster = 0`)
   - `power-management.nix` — power-profiles-daemon (TLP deliberately off: conflicts with GNOME)
   - `audio.nix` — PipeWire; `bluetooth.nix` — BT stack (blueman removed)
   - `networking.nix` — NetworkManager with the iwd wifi backend (`networking.wireless.iwd.enable` is set explicitly but the NM module enables it anyway when `wifi.backend = "iwd"`), firewall on with **nothing open** — no sshd is enabled, so port 22 is not opened; enable `services.openssh.enable` and `allowedTCPPorts = [ 22 ]` together if remote access is wanted
