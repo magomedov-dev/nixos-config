@@ -21,9 +21,16 @@
 # включает нативный Wayland-режим (когда доступен): правильное масштабирование
 # на фракционных DPI и плавные жесты тачпада. При проблемах с одним сайтом/
 # драйвером аргумент убирается — XWayland остаётся фолбэком.
+# Флаги VaapiVideoDecodeLinuxGL и VaapiVideoDecoder активируют аппаратное декодирование
+# видео через VA-API (radeonsi для Vega 7), снижая нагрузку на CPU при просмотре видео.
 {
   programs.google-chrome = {
     enable = true;
-    commandLineArgs = [ "--ozone-platform-hint=auto" ];
+    commandLineArgs = [
+      "--ozone-platform-hint=auto"
+      "--enable-features=VaapiVideoDecodeLinuxGL,VaapiVideoDecoder"
+      "--ignore-gpu-blocklist"
+      "--enable-gpu-rasterization"
+    ];
   };
 }
