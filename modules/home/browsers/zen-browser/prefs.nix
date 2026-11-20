@@ -35,8 +35,8 @@
   "network.allow-experiments" = false;
   "dom.ipc.plugins.reportCrashURL" = false;
   "dom.ipc.plugins.flash.subprocess.crashreporter.enabled" = false;
-  "network.trr.mode" = 3;
-  "network.trr.uri" = "https://mozilla.cloudflare-dns.com/dns-query";
+  # "network.trr.mode" = 3;
+  # "network.trr.uri" = "https://mozilla.cloudflare-dns.com/dns-query";
   "dom.security.https_only_mode" = true;
   "signon.rememberSignons" = false;
   "signon.generation.enabled" = false;

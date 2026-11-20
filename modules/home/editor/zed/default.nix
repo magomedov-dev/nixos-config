@@ -16,6 +16,8 @@ in
       "yaml"
       "python"
       "sql"
+      "dockerfile"
+      "docker-compose"
     ];
 
     userSettings = {
