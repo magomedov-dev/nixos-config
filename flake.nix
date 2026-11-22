@@ -50,12 +50,20 @@
     # компилируются локально. Цена — второй nixpkgs в flake.lock и чуть
     # более долгий `nix flake update`.
     llm-agents.url = "github:numtide/llm-agents.nix";
+
+    # Ещё одно НАМЕРЕННОЕ исключение из правила «новый input — с follows»:
+    # amnezia-vpn 5.x (движок AmneziaWG 3.1) есть только в nixpkgs-unstable,
+    # тогда как nixos-26.05 держит 4.8.15.4 со старым amneziawg-go 0.2.x,
+    # который не умеет протокол 3.1 (см. modules/nixos/programs/vpn.nix).
+    # follows тут невозможен — иначе смысл брать свежий пакет теряется.
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
   };
 
   outputs =
     {
       self,
       nixpkgs,
+      nixpkgs-unstable,
       home-manager,
       nixvim,
       zen-browser,
@@ -67,6 +75,9 @@
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
+      # Отдельный набор из unstable нужен ровно для amnezia-vpn 5.x
+      # (самодостаточный пакет со своими зависимостями из unstable).
+      unstablePkgs = import nixpkgs-unstable { inherit system; };
 
       # Оверлей, публикующий локальные пакеты из ./pkgs (например,
       # rebuild-switch) для всей системы, чтобы home-модули могли
@@ -77,6 +88,9 @@
       nixosModules = [
         ./modules/nixos
         { nixpkgs.overlays = [ localPackages ]; }
+        # amnezia-vpn берём из unstable: в nixos-26.05 версия 4.8.15.4
+        # с amneziawg-go 0.2.x не умеет AmneziaWG 3.1.
+        { programs.amnezia-vpn.package = unstablePkgs.amnezia-vpn; }
       ];
       homeModules = [
         ./modules/home
