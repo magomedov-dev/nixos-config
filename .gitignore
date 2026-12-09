@@ -8,11 +8,10 @@ result-*
 *~
 .dir-locals.el
 
-# Node/npm local artifacts (npx-скрипты и т.п.)
-node_modules/
-
-# Локальные служебные файлы (не часть конфигурации)
-.agents/
-direnv/
+# Local dev-shell artifacts
+.direnv/
 .devenv*
 .envrc.local
+
+# Node/npm local artifacts
+node_modules/
