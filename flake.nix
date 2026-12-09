@@ -38,7 +38,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # AI-агенты для кодинга: claude-code, codex, opencode, pi, freebuff
+    # AI-агенты для кодинга: opencode, freebuff, pi
     # (подключаются в modules/home/cli/ai-agents.nix). Пакеты обновляются
     # upstream ежедневно через CI и попадают в бинарный кэш numtide
     # (кэш настраивается в modules/nixos/nix-settings.nix).

@@ -15,5 +15,7 @@ in
     opencode
     freebuff
     pi
+    # DeepSeek Harness; в llm-agents пакет называется dsh.
+    dsh
   ];
 }
